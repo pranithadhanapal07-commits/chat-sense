@@ -775,21 +775,30 @@ header[data-testid="stHeader"] {{
 [data-testid="stCheckbox"] label span {{
     color: {T['text_main']} !important;
 }}
+[data-testid="stWidgetLabel"] p {{
+    color: {T['text_main']} !important;
+    font-size: 0.98rem !important;
+    font-weight: 700 !important;
+}}
 .stCaption,
 [data-testid="stCaptionContainer"] p {{
     color: {T['text_muted']} !important;
+    font-size: 0.94rem !important;
+    font-weight: 600 !important;
+    line-height: 1.45 !important;
 }}
 .cs-h2 {{
-    font-size: 1.24rem;
-    font-weight: 750;
-    letter-spacing: -0.015em;
+    font-size: 1.52rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
     color: {T['text_main']};
-    margin: 0.05rem 0 0.2rem 0;
+    margin: 0.1rem 0 0.3rem 0;
+    line-height: 1.22;
 }}
 .cs-h3 {{
-    font-size: 0.98rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
+    font-size: 1.2rem;
+    font-weight: 750;
+    letter-spacing: -0.015em;
     color: {T['text_main']};
     margin: 0;
 }}
@@ -807,7 +816,8 @@ header[data-testid="stHeader"] {{
 }}
 [data-testid="stExpander"] summary p {{
     color: {T['text_main']} !important;
-    font-weight: 700 !important;
+    font-size: 1.04rem !important;
+    font-weight: 750 !important;
 }}
 [data-testid="stFileUploader"] section {{
     background-color: {T['surface_alt']} !important;
@@ -881,9 +891,9 @@ header[data-testid="stHeader"] {{
 }}
 .stTabs [data-baseweb="tab"] {{
     border-radius: 10px;
-    padding: 0.52rem 0.95rem;
-    font-weight: 650;
-    font-size: 0.87rem;
+    padding: 0.58rem 1rem;
+    font-weight: 700;
+    font-size: 0.98rem;
     color: {T['text_muted']} !important;
     white-space: nowrap;
 }}
@@ -913,25 +923,27 @@ header[data-testid="stHeader"] {{
     gap: 0.95rem;
 }}
 .cs-eyebrow {{
-    font-size: 0.72rem;
+    font-size: 0.92rem;
     font-weight: 800;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: {T['accent_text']};
-    margin: 0 0 0.15rem 0;
+    margin: 0 0 0.22rem 0;
 }}
 .cs-title {{
-    font-size: 1.55rem;
-    font-weight: 800;
+    font-size: 1.85rem;
+    font-weight: 850;
     letter-spacing: -0.025em;
     color: {T['text_main']};
     margin: 0;
-    line-height: 1.18;
+    line-height: 1.16;
 }}
 .cs-subtitle {{
-    font-size: 0.89rem;
+    font-size: 1.06rem;
+    font-weight: 550;
     color: {T['text_muted']};
-    margin: 0.22rem 0 0 0;
+    margin: 0.28rem 0 0 0;
+    line-height: 1.48;
 }}
 .cs-status-strip {{
     display: flex;
@@ -942,10 +954,10 @@ header[data-testid="stHeader"] {{
 .cs-pill {{
     display: inline-flex;
     align-items: center;
-    gap: 0.38rem;
-    padding: 0.3rem 0.72rem;
+    gap: 0.4rem;
+    padding: 0.36rem 0.82rem;
     border-radius: 999px;
-    font-size: 0.76rem;
+    font-size: 0.88rem;
     font-weight: 700;
     background: {T['accent_soft']};
     color: {T['accent_text']};
@@ -1017,16 +1029,16 @@ header[data-testid="stHeader"] {{
     margin-bottom: 0.4rem;
 }}
 .cs-feature-title {{
-    font-size: 0.86rem;
-    font-weight: 750;
+    font-size: 1.04rem;
+    font-weight: 800;
     color: {T['text_main']};
     margin: 0;
 }}
 .cs-feature-desc {{
-    font-size: 0.77rem;
+    font-size: 0.92rem;
     color: {T['text_muted']};
-    margin: 0.16rem 0 0 0;
-    line-height: 1.38;
+    margin: 0.22rem 0 0 0;
+    line-height: 1.44;
 }}
 .cs-stepper {{
     display: flex;
@@ -1038,9 +1050,9 @@ header[data-testid="stHeader"] {{
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    padding: 0.28rem 0.75rem;
+    padding: 0.34rem 0.85rem;
     border-radius: 999px;
-    font-size: 0.78rem;
+    font-size: 0.9rem;
     font-weight: 700;
     border: 1px solid {T['border_soft']};
     background: {T['surface']};
@@ -1101,10 +1113,10 @@ header[data-testid="stHeader"] {{
     margin-bottom: 0.45rem;
 }}
 .cs-kpi-label {{
-    font-size: 0.73rem;
+    font-size: 0.9rem;
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.04em;
     color: {T['text_muted']};
 }}
 .cs-kpi-ico {{
@@ -1121,7 +1133,7 @@ header[data-testid="stHeader"] {{
 .cs-kpi-ico-amber {{ background: {T['warn_bg']}; color: {T['warn_text']}; }}
 .cs-kpi-ico-green {{ background: {T['ok_bg']}; color: {T['ok_text']}; }}
 .cs-kpi-num {{
-    font-size: 2rem;
+    font-size: 2.15rem;
     font-weight: 850;
     letter-spacing: -0.03em;
     font-variant-numeric: tabular-nums;
@@ -1129,33 +1141,33 @@ header[data-testid="stHeader"] {{
     line-height: 1.08;
 }}
 .cs-kpi-sub {{
-    font-size: 0.78rem;
+    font-size: 0.9rem;
     color: {T['text_muted']};
-    margin-top: 0.3rem;
+    margin-top: 0.32rem;
     font-weight: 600;
 }}
 .cs-signal-bar {{
     background: {T['surface']};
     border: 1px solid {T['border_soft']};
     border-radius: 12px;
-    padding: 0.7rem 1rem;
+    padding: 0.8rem 1.05rem;
     margin: 0.65rem 0 0.9rem 0;
     display: flex;
     flex-direction: column;
-    gap: 0.38rem;
+    gap: 0.42rem;
 }}
 .cs-signal-head {{
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 0.5rem;
-    font-size: 0.8rem;
+    font-size: 0.94rem;
     font-weight: 700;
     color: {T['text_muted']};
 }}
 .cs-meter-track {{
     width: 100%;
-    height: 7px;
+    height: 8px;
     background: {T['surface_elev']};
     border-radius: 999px;
     overflow: hidden;
@@ -1169,48 +1181,49 @@ header[data-testid="stHeader"] {{
     justify-content: space-between;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.55rem 0.85rem;
-    margin-bottom: 0.8rem;
+    padding: 0.68rem 0.95rem;
+    margin-bottom: 0.85rem;
     background: {T['sec_bg']};
     border: 1px solid {T['border_soft']};
-    border-left: 4px solid {T['accent']};
+    border-left: 5px solid {T['accent']};
     border-radius: 10px;
     color: {T['sec_text']};
-    font-size: 0.92rem;
-    font-weight: 750;
+    font-size: 1.14rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
 }}
 .cs-clash-panel {{
     background: {T['clash_bg']};
     border: 1px solid {T['clash_border']};
     border-left: 5px solid {T['clash_border']};
     border-radius: 14px;
-    padding: 0.9rem 1.15rem;
+    padding: 1rem 1.2rem;
     margin: 0.65rem 0 1rem 0;
     color: {T['clash_text']};
-    font-size: 0.9rem;
+    font-size: 1rem;
 }}
 .cs-clash-grid {{
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 0.55rem;
-    margin-top: 0.55rem;
+    margin-top: 0.6rem;
 }}
 .cs-clash-item {{
     background: {T['surface']};
     border: 1px solid {T['clash_border']};
     border-radius: 10px;
-    padding: 0.55rem 0.75rem;
+    padding: 0.65rem 0.85rem;
     color: {T['text_main']};
-    font-size: 0.84rem;
+    font-size: 0.94rem;
 }}
 .cs-allclear {{
     background: {T['ok_bg']};
     border: 1px solid {T['ok_border']};
     border-radius: 12px;
-    padding: 0.62rem 1rem;
+    padding: 0.72rem 1.05rem;
     margin: 0.65rem 0 1rem 0;
     color: {T['ok_text']};
-    font-size: 0.85rem;
+    font-size: 0.96rem;
     font-weight: 700;
     display: flex;
     align-items: center;
@@ -1242,21 +1255,21 @@ header[data-testid="stHeader"] {{
     gap: 0.55rem;
 }}
 .cs-sender {{
-    font-weight: 750;
+    font-weight: 800;
     color: {T['text_main']};
-    font-size: 0.91rem;
+    font-size: 1.02rem;
 }}
 .cs-chip-row {{
     display: flex;
     flex-wrap: wrap;
-    gap: 0.28rem;
+    gap: 0.32rem;
     align-items: center;
 }}
 .cs-chip {{
     display: inline-block;
-    padding: 0.14rem 0.52rem;
+    padding: 0.18rem 0.6rem;
     border-radius: 999px;
-    font-size: 0.71rem;
+    font-size: 0.82rem;
     font-weight: 700;
     background: {T['chip_bg']};
     color: {T['chip_text']};
@@ -1284,8 +1297,8 @@ header[data-testid="stHeader"] {{
 }}
 .cs-msg-text {{
     color: {T['text_main']};
-    font-size: 0.9rem;
-    line-height: 1.5;
+    font-size: 0.98rem;
+    line-height: 1.54;
     margin: 0 0 0.55rem 0;
     overflow-wrap: anywhere;
 }}
@@ -1293,8 +1306,8 @@ header[data-testid="stHeader"] {{
     display: flex;
     align-items: center;
     gap: 0.6rem;
-    font-size: 0.73rem;
-    font-weight: 700;
+    font-size: 0.86rem;
+    font-weight: 750;
     color: {T['text_muted']};
     font-variant-numeric: tabular-nums;
 }}
@@ -1330,16 +1343,16 @@ header[data-testid="stHeader"] {{
     text-align: center;
 }}
 .cs-stat-mini-val {{
-    font-size: 1.35rem;
-    font-weight: 800;
+    font-size: 1.5rem;
+    font-weight: 850;
     font-variant-numeric: tabular-nums;
     color: {T['text_main']};
 }}
 .cs-stat-mini-lbl {{
-    font-size: 0.72rem;
-    font-weight: 700;
+    font-size: 0.86rem;
+    font-weight: 750;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
     color: {T['text_muted']};
 }}
 @media (prefers-reduced-motion: reduce) {{
@@ -2198,11 +2211,11 @@ if st.session_state.auth_email is None:
             f'<div class="cs-showcase">'
             f'<div style="display:flex; align-items:center; gap:0.75rem;">'
             f'{LOGO_SVG}'
-            f'<div><div style="font-weight:800; font-size:1.15rem; color:{T["text_main"]};">ChatSense</div>'
-            f'<div style="font-size:0.78rem; color:{T["accent_text"]}; font-weight:700;">Universal Chat Intelligence</div></div>'
+            f'<div><div style="font-weight:850; font-size:1.35rem; color:{T["text_main"]};">ChatSense</div>'
+            f'<div style="font-size:0.96rem; color:{T["accent_text"]}; font-weight:750;">Universal Chat Intelligence</div></div>'
             f'</div>'
             f'<h1 class="cs-showcase-title">Turn noisy group chats into crisp decisions.</h1>'
-            f'<p class="cs-subtitle" style="font-size:0.96rem; line-height:1.55;">'
+            f'<p class="cs-subtitle" style="font-size:1.08rem; line-height:1.58;">'
             f'Upload WhatsApp, Telegram, Slack, CSV, or ZIP chat logs. ChatSense scores urgency, '
             f'catches overlapping schedule clashes, tracks action checklists, and answers questions with citations.</p>'
             f'<div class="cs-feature-grid">'
@@ -2461,8 +2474,8 @@ else:
             f'<div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.65rem;">'
             f'<div style="display:flex; align-items:center; gap:0.6rem;">'
             f'{LOGO_SVG}'
-            f'<div><div style="font-weight:800; font-size:1.1rem; color:{T["text_main"]}; line-height:1.15;">ChatSense</div>'
-            f'<div style="font-size:0.72rem; color:{T["accent_text"]}; font-weight:750;">Command Center</div></div>'
+            f'<div><div style="font-weight:850; font-size:1.28rem; color:{T["text_main"]}; line-height:1.15;">ChatSense</div>'
+            f'<div style="font-size:0.9rem; color:{T["accent_text"]}; font-weight:750;">Command Center</div></div>'
             f'</div>'
             f'</div>'
         )
@@ -2475,10 +2488,10 @@ else:
             f'<div style="display:flex; align-items:center; gap:0.65rem; margin-bottom:0.55rem;">'
             f'<span class="cs-avatar">{html.escape(_initials(prof["name"]))}</span>'
             f'<div style="min-width:0;">'
-            f'<div style="font-weight:750; font-size:0.93rem; color:{T["text_main"]}; overflow-wrap:anywhere;">{html.escape(prof["name"])}</div>'
-            f'<div style="font-size:0.74rem; color:{T["text_muted"]}; overflow-wrap:anywhere;">{html.escape(current_email)}</div>'
+            f'<div style="font-weight:800; font-size:1.06rem; color:{T["text_main"]}; overflow-wrap:anywhere;">{html.escape(prof["name"])}</div>'
+            f'<div style="font-size:0.86rem; color:{T["text_muted"]}; overflow-wrap:anywhere;">{html.escape(current_email)}</div>'
             f'</div></div>'
-            f'<div style="font-size:0.76rem; color:{T["text_muted"]}; margin-bottom:0.45rem;">{html.escape(prof["role_focus"])} · {html.escape(prof["group_type"])}</div>'
+            f'<div style="font-size:0.88rem; font-weight:600; color:{T["text_muted"]}; margin-bottom:0.5rem;">{html.escape(prof["role_focus"])} · {html.escape(prof["group_type"])}</div>'
             f'<div class="cs-chip-row">{topic_chips or "<span class=\"cs-chip\">All Topics</span>"}</div>'
             f'<div class="cs-chip-row" style="margin-top:0.35rem;">{kw_chips or "<span class=\"cs-chip\">Smart Default</span>"}</div>'
             f'</div>'
@@ -2654,7 +2667,7 @@ else:
         empty_html = (
             f'<div class="cs-showcase" style="text-align:center; padding:2.2rem 1.5rem; margin-top:0.5rem;">'
             f'<div class="cs-feature-icon" style="width:44px; height:44px; border-radius:12px; margin-bottom:0.65rem;">{ICON_SPARK}</div>'
-            f'<h2 class="cs-h2" style="font-size:1.35rem;">Ready to analyze your first chat</h2>'
+            f'<h2 class="cs-h2" style="font-size:1.58rem;">Ready to analyze your first chat</h2>'
             f'<p class="cs-subtitle" style="max-width:520px; margin:0.35rem auto 0 auto;">'
             f'Load the sample conversation or drop your WhatsApp/Slack export above to unlock executive triage, '
             f'schedule clash radar, visual analytics, and grounded AI Q&amp;A.</p>'
