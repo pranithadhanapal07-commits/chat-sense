@@ -1,229 +1,208 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ChatSense | Universal Chat Intelligence</title>
-  <meta name="description" content="Turn noisy WhatsApp, Telegram, Slack, CSV, or ZIP group chats into crisp decisions, clash alerts, analytics, Kanban actions, and cited AI briefings." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%236d28d9'/%3E%3Cpath d='M13.5 29.5C13.5 23.7 18.2 19 24 19C29.8 19 34.5 23.7 34.5 29.5' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='29.5' r='3.6' fill='%23fff'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="/styles.css" />
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ChatSense | Universal Chat Intelligence</title>
+<meta name="description" content="Turn noisy group chats into crisp decisions, clash alerts, analytics, Kanban actions, and cited AI briefings."/>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%236d28d9'/%3E%3Cpath d='M13.5 29.5C13.5 23.7 18.2 19 24 19C29.8 19 34.5 23.7 34.5 29.5' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='29.5' r='3.6' fill='%23fff'/%3E%3C/svg%3E"/>
+<link rel="stylesheet" href="/styles.css"/>
 </head>
 <body>
-  <div class="cs-app">
-    <div id="sidebar-backdrop" class="cs-backdrop" hidden></div>
+<!-- GATE 1: SPLIT SAAS AUTH PORTAL -->
+<section id="gate-auth" class="cs-gate">
+<div class="cs-gate-top">
+<label class="cs-sr" for="g1-theme">Color Theme</label>
+<select id="g1-theme" class="cs-sel cs-sel-sm"></select>
+<label class="cs-tgl" for="g1-dark"><input id="g1-dark" type="checkbox"/><span>🌙 Dark Mode</span></label>
+</div>
+<div class="cs-auth-grid">
+<div class="cs-showcase">
+<div class="cs-hl"><div id="auth-logo"></div><div><div class="cs-bn">ChatSense</div><div class="cs-bs">Universal Chat Intelligence</div></div></div>
+<h1 class="cs-sh-title">Turn noisy group chats into crisp decisions.</h1>
+<p class="cs-sub">Upload WhatsApp, Telegram, Slack, CSV, or ZIP chat logs. ChatSense scores urgency, catches overlapping schedule clashes, tracks Kanban checklists, and answers questions with citations.</p>
+<div class="cs-fgrid">
+<div class="cs-ft"><strong>Schedule Clash Radar</strong><span>Normalizes AM/PM, dates &amp; Hinglish times.</span></div>
+<div class="cs-ft"><strong>Multilingual NLP</strong><span>English, Hinglish/Hindi &amp; Tamil scripts.</span></div>
+<div class="cs-ft"><strong>Grounded AI Copilot</strong><span>Local citations or Gemini 2.5 Flash.</span></div>
+<div class="cs-ft"><strong>Local-First Security</strong><span>Salted PBKDF2-SHA256 &amp; isolated sessions.</span></div>
+</div>
+<div class="cs-strip cs-mt2"><span class="cs-pill cs-ok"><span class="cs-dot"></span>PBKDF2-SHA256 Local Auth</span><span class="cs-pill">.TXT · .CSV · .ZIP · .ICS</span></div>
+</div>
+<div class="cs-box cs-auth-card">
+<div class="cs-tabs" role="tablist">
+<button id="tab-in" class="cs-tab on" type="button" role="tab">🔐 Sign In</button>
+<button id="tab-up" class="cs-tab" type="button" role="tab">✨ Sign Up</button>
+<button id="tab-rst" class="cs-tab" type="button" role="tab">🔑 Reset</button>
+</div>
+<div id="auth-msg" class="cs-banner" role="alert" hidden></div>
+<form id="f-signin" class="cs-col cs-mt2">
+<h2 class="cs-h2">Welcome Back</h2>
+<p class="cs-cap">Sign in with your Email ID and Password to open your workspace.</p>
+<div><label class="cs-lbl" for="si-e">Email ID *</label><input id="si-e" class="cs-in" type="email" required placeholder="you@example.com"/></div>
+<div><label class="cs-lbl" for="si-p">Password *</label><input id="si-p" class="cs-in" type="password" required placeholder="Enter your password"/></div>
+<button class="cs-btn cs-pri cs-wf" type="submit">Sign In to Workspace</button>
+</form>
+<form id="f-signup" class="cs-col cs-mt2" hidden>
+<h2 class="cs-h2">Create Account</h2>
+<p class="cs-cap">Register locally to unlock isolated saved history and personal scoring.</p>
+<div><label class="cs-lbl" for="su-e">Email ID *</label><input id="su-e" class="cs-in" type="email" required placeholder="you@example.com"/></div>
+<div><label class="cs-lbl" for="su-p">Create Password * (min 6 chars)</label><input id="su-p" class="cs-in" type="password" required minlength="6" placeholder="Choose a strong password"/></div>
+<div><label class="cs-lbl" for="su-c">Confirm Password *</label><input id="su-c" class="cs-in" type="password" required minlength="6" placeholder="Re-enter your password"/></div>
+<button class="cs-btn cs-pri cs-wf" type="submit">Sign Up &amp; Continue to Setup</button>
+</form>
+<div id="f-reset" class="cs-col cs-mt2" hidden>
+<h2 class="cs-h2">Reset Your Password</h2>
+<p class="cs-cap">This Vercel web edition stores accounts locally in your browser using salted PBKDF2-SHA256 hashing with no plaintext storage.</p>
+<p class="cs-cap">Server-side email OTP recovery requires SMTP or cloud authentication. To start fresh on this device, you can remove an account saved in this browser below.</p>
+<div><label class="cs-lbl" for="rs-e">Registered Email ID</label><input id="rs-e" class="cs-in" type="email" placeholder="you@example.com"/></div>
+<button id="rs-btn" class="cs-btn cs-sec cs-wf" type="button">Reset Local Account Data</button>
+</div>
+<div class="cs-div cs-mt2"></div>
+<button id="guest-demo-btn" class="cs-btn cs-sec cs-wf" type="button">🚀 Try Live Guest Demo (Instant Access)</button>
+<p class="cs-cap cs-center">Accounts stay privately on this device (salted PBKDF2-SHA256).</p>
+</div>
+</div>
+</section>
 
-    <!-- Fixed Bold Sidebar Command Center -->
-    <aside id="sidebar" class="cs-sidebar" aria-label="Dashboard Navigation">
-      <div class="cs-sb-brand">
-        <div id="sb-logo-slot" class="cs-logo-slot"></div>
-        <div class="cs-sb-brand-text">
-          <div class="cs-brand-name">ChatSense</div>
-          <div class="cs-brand-sub">Command Center</div>
-        </div>
-        <button id="sidebar-close-btn" class="cs-icon-btn cs-mobile-only" type="button" aria-label="Close navigation menu">✕</button>
-      </div>
+<!-- GATE 2: STEPPER ONBOARDING -->
+<section id="gate-onb" class="cs-gate" hidden>
+<div class="cs-onb-wrap">
+<div class="cs-between">
+<span id="onb-email" class="cs-cap">Signed in</span>
+<div class="cs-hl"><label class="cs-tgl" for="g2-dark"><input id="g2-dark" type="checkbox"/><span>🌙 Dark</span></label><button id="g2-out" class="cs-btn cs-sec cs-sm" type="button">🚪 Sign Out</button></div>
+</div>
+<div class="cs-stepper cs-mt2">
+<span class="cs-step done">✓ 1. Account Verified</span>
+<span class="cs-step on">● 2. Profile Setup</span>
+<span class="cs-step">○ 3. Intelligence Workspace</span>
+</div>
+<header class="cs-hero cs-mt2">
+<div class="cs-hl"><div id="onb-logo"></div><div><p class="cs-eye">Step 2 of 2</p><h1 class="cs-title">Personalize Your Workspace</h1><p class="cs-sub">Tune scoring keywords, topics, and primary chat context for higher accuracy.</p></div></div>
+</header>
+<div class="cs-box">
+<h2 class="cs-h2">Tell Us About Yourself</h2>
+<form id="onb-form" class="cs-col cs-mt2">
+<div class="cs-g2">
+<div><label class="cs-lbl" for="ob-n">Your Name *</label><input id="ob-n" class="cs-in" required maxlength="60" placeholder="e.g., Pranitha"/></div>
+<div><label class="cs-lbl" for="ob-r">Role / Focus Area *</label><input id="ob-r" class="cs-in" required maxlength="60" placeholder="e.g., Developer, Student, Lead"/></div>
+<div><label class="cs-lbl" for="ob-g">Primary Chat Context</label><select id="ob-g" class="cs-sel"><option>Work &amp; Project Teams</option><option>Communities &amp; Clubs</option><option>Students &amp; Study Groups</option><option>Family &amp; Events</option></select></div>
+<div><label class="cs-lbl" for="ob-i">Topics You Care About</label><input id="ob-i" class="cs-in" placeholder="AI, Deadlines, Events, Budget"/></div>
+</div>
+<div><label class="cs-lbl" for="ob-k">Priority Watch Keywords (comma-separated)</label><input id="ob-k" class="cs-in" placeholder="demo, deadline, clash, link"/></div>
+<button class="cs-btn cs-pri cs-wf" type="submit">Save Basic Details &amp; Launch ChatSense</button>
+</form>
+</div>
+</div>
+</section>
 
-      <p class="cs-nav-label">Dashboard Modules</p>
-      <nav id="sidebar-nav" class="cs-nav" aria-label="Modules"></nav>
+<!-- GATE 3: COMMAND CENTER WORKSPACE -->
+<div id="gate-app" class="cs-app" hidden>
+<div id="sidebar-backdrop" class="cs-backdrop" hidden></div>
+<aside id="sidebar" class="cs-sidebar" aria-label="Dashboard Navigation">
+<div class="cs-sb-brand">
+<div id="sb-logo-slot"></div>
+<div class="cs-sb-bt"><div class="cs-bn">ChatSense</div><div class="cs-bs">Command Center</div></div>
+<button id="sidebar-close-btn" class="cs-icon-btn cs-mob" type="button" aria-label="Close menu">✕</button>
+</div>
+<p class="cs-nav-label">Dashboard Modules</p>
+<nav id="sidebar-nav" class="cs-nav" aria-label="Modules"></nav>
+<div class="cs-div"></div>
+<section class="cs-prof">
+<div class="cs-pt"><span id="prof-avatar" class="cs-av">CS</span><div class="cs-pm"><div id="prof-name" class="cs-pn">Guest</div><div id="prof-email" class="cs-pr">guest@chatsense.local</div></div></div>
+<div id="prof-role" class="cs-pr cs-mb1">Project Lead</div>
+<div id="prof-topics" class="cs-cr"></div>
+<div id="prof-keywords" class="cs-cr cs-mt1"></div>
+</section>
+<div class="cs-g2">
+<button id="edit-profile-btn" class="cs-btn cs-sec cs-sm" type="button">✏️ Profile</button>
+<button id="reset-workspace-btn" class="cs-btn cs-sec cs-sm" type="button">🧹 Reset</button>
+</div>
+<div class="cs-div"></div>
+<div class="cs-col">
+<div class="cs-between"><span class="cs-micro">Appearance</span><label class="cs-tgl" for="dark-toggle"><input id="dark-toggle" type="checkbox"/><span>🌙 Dark</span></label></div>
+<label class="cs-sr" for="theme-select">Color Theme</label>
+<select id="theme-select" class="cs-sel"></select>
+</div>
+<div class="cs-div"></div>
+<div class="cs-col">
+<div id="saved-head" class="cs-micro">Saved Sessions (0)</div>
+<label class="cs-sr" for="saved-select">Saved Sessions</label>
+<select id="saved-select" class="cs-sel"></select>
+<div class="cs-g2"><button id="load-btn" class="cs-btn cs-sec cs-sm" type="button">📂 Load</button><button id="del-btn" class="cs-btn cs-sec cs-sm" type="button">🗑️ Delete</button></div>
+</div>
+<div class="cs-sbf"><button id="signout-btn" class="cs-btn cs-sec cs-wf cs-sm" type="button">🚪 Sign Out</button></div>
+</aside>
+<main class="cs-main">
+<div class="cs-mbar"><button id="sidebar-open-btn" class="cs-btn cs-sec cs-sm" type="button">☰ Modules</button><strong>ChatSense</strong></div>
+<header class="cs-hero">
+<div class="cs-hl"><div id="hero-logo-slot"></div><div><p id="hero-eyebrow" class="cs-eye">Welcome</p><h1 class="cs-title">ChatSense Intelligence Hub</h1><p id="hero-sub" class="cs-sub">Project Lead · Work &amp; Project Teams</p></div></div>
+<div id="hero-strip" class="cs-strip"></div>
+</header>
+<div id="banner" class="cs-banner" role="status" aria-live="polite" hidden></div>
+<details id="input-hub" class="cs-exp" open>
+<summary class="cs-exp-s"><span>📥 Chat Input Hub — Upload (.txt / .csv / .zip), Load Sample, or Paste</span><span>▾</span></summary>
+<div class="cs-exp-b">
+<div class="cs-hub">
+<div>
+<label class="cs-lbl" for="file-upload">Upload Chat Export (.txt, .csv, or WhatsApp .zip · max 3 MB)</label>
+<label id="dropzone" class="cs-dz" for="file-upload">
+<input id="file-upload" class="cs-fi" type="file" accept=".txt,.csv,.zip"/>
+<strong>Drop chat export here or click to browse</strong>
+<span id="file-hint" class="cs-cap">Supports iOS/Android WhatsApp, Telegram, Slack CSV &amp; ZIP</span>
+</label>
+</div>
+<div class="cs-col">
+<span class="cs-micro">Quick Actions</span>
+<button id="sample-btn" class="cs-btn cs-sec cs-wf" type="button">⚡ Load Sample Chat</button>
+<button id="clear-btn" class="cs-btn cs-sec cs-wf" type="button">🗑️ Clear Draft</button>
+</div>
+</div>
+<div class="cs-mt2">
+<label class="cs-lbl" for="tx-in">Group Chat Transcript</label>
+<textarea id="tx-in" class="cs-ta" rows="5" placeholder="Paste messages from WhatsApp, Telegram, Slack, or CSV..."></textarea>
+</div>
+<div class="cs-between cs-mt2">
+<p id="tx-hint" class="cs-cap">Upload a file, paste a chat transcript, or click Load Sample Chat.</p>
+<button id="analyze-btn" class="cs-btn cs-pri" type="button" disabled>🔍 Analyze Chat</button>
+</div>
+</div>
+</details>
+<section id="empty-state" class="cs-box cs-empty">
+<div id="empty-ico" class="cs-eico"></div>
+<h2 class="cs-h2">Ready to launch your Intelligence Board</h2>
+<p class="cs-sub cs-esub">Drop a WhatsApp, Slack, CSV, or ZIP chat log above — or launch the instant multilingual demo to showcase every dashboard module in the sidebar to judges.</p>
+<button id="demo-btn" class="cs-btn cs-pri cs-lg" type="button">🚀 Launch Live Judge Demo (Sample Chat)</button>
+<div class="cs-ef">
+<div class="cs-mf"><strong>Schedule Clash Radar</strong><span>Normalizes AM/PM, dates &amp; Hinglish times</span></div>
+<div class="cs-mf"><strong>Multilingual NLP</strong><span>English, Hinglish/Hindi &amp; Tamil scripts</span></div>
+<div class="cs-mf"><strong>Kanban Action Center</strong><span>Checklist + 3-column priority board</span></div>
+<div class="cs-mf"><strong>Grounded AI Copilot</strong><span>Local citations or Gemini 2.5 Flash</span></div>
+</div>
+</section>
+<section id="ws-area" hidden>
+<div class="cs-ph"><div><p id="pg-bc" class="cs-bc">Command Center / Executive Board</p><h2 id="pg-t" class="cs-bt">Executive Board</h2></div><button id="back-btn" class="cs-btn cs-sec cs-sm" type="button" hidden>← Back to Board</button></div>
+<div id="pg-body"></div>
+</section>
+</main>
+</div>
 
-      <div class="cs-sb-divider"></div>
-
-      <!-- Profile Card -->
-      <section class="cs-prof-card" aria-label="Active profile">
-        <div class="cs-prof-top">
-          <span id="prof-avatar" class="cs-avatar">CS</span>
-          <div class="cs-prof-meta">
-            <div id="prof-name" class="cs-prof-name">Guest</div>
-            <div id="prof-role" class="cs-prof-role">Project Lead · Work &amp; Project Teams</div>
-          </div>
-        </div>
-        <div id="prof-topics" class="cs-chip-row"></div>
-        <div id="prof-keywords" class="cs-chip-row cs-mt-xs"></div>
-      </section>
-
-      <div class="cs-sb-grid-2">
-        <button id="edit-profile-btn" class="cs-btn cs-btn-secondary cs-btn-sm" type="button">✏️ Profile</button>
-        <button id="reset-workspace-btn" class="cs-btn cs-btn-secondary cs-btn-sm" type="button">🧹 Reset</button>
-      </div>
-
-      <div class="cs-sb-divider"></div>
-
-      <div class="cs-sb-section">
-        <div class="cs-sb-section-head">
-          <span class="cs-micro-head">Appearance</span>
-          <label class="cs-toggle-label" for="dark-toggle">
-            <input id="dark-toggle" type="checkbox" />
-            <span>🌙 Dark</span>
-          </label>
-        </div>
-        <label class="cs-sr-only" for="theme-select">Color Theme</label>
-        <select id="theme-select" class="cs-select"></select>
-      </div>
-
-      <div class="cs-sb-divider"></div>
-
-      <div class="cs-sb-section">
-        <div class="cs-micro-head" id="saved-sessions-head">Saved Sessions (0)</div>
-        <label class="cs-sr-only" for="saved-session-select">Select Saved Session</label>
-        <select id="saved-session-select" class="cs-select"></select>
-        <div class="cs-sb-grid-2 cs-mt-sm">
-          <button id="load-session-btn" class="cs-btn cs-btn-secondary cs-btn-sm" type="button">📂 Load</button>
-          <button id="delete-session-btn" class="cs-btn cs-btn-secondary cs-btn-sm" type="button">🗑️ Delete</button>
-        </div>
-      </div>
-
-      <div class="cs-sb-footer">
-        <span class="cs-pill cs-pill-ok"><span class="cs-live-dot"></span>Browser Local Storage</span>
-      </div>
-    </aside>
-
-    <!-- Main Content Workspace -->
-    <main class="cs-main">
-      <!-- Mobile top bar -->
-      <div class="cs-mobile-bar">
-        <button id="sidebar-open-btn" class="cs-btn cs-btn-secondary cs-btn-sm" type="button" aria-label="Open navigation menu">☰ Modules</button>
-        <span class="cs-mobile-title">ChatSense</span>
-      </div>
-
-      <!-- Executive Hero Header -->
-      <header class="cs-hero">
-        <div class="cs-hero-left">
-          <div id="hero-logo-slot" class="cs-logo-slot"></div>
-          <div>
-            <p id="hero-eyebrow" class="cs-eyebrow">Welcome</p>
-            <h1 class="cs-title">ChatSense Intelligence Hub</h1>
-            <p id="hero-subtitle" class="cs-subtitle">Project Lead · Work &amp; Project Teams</p>
-          </div>
-        </div>
-        <div id="hero-status-strip" class="cs-status-strip"></div>
-      </header>
-
-      <!-- Global Toast / Alert Banner -->
-      <div id="status-banner" class="cs-banner" role="status" aria-live="polite" hidden></div>
-
-      <!-- Collapsible Chat Input Hub -->
-      <details id="input-hub" class="cs-expander" open>
-        <summary class="cs-expander-summary">
-          <span>📥 Chat Input Hub — Upload (.txt / .csv / .zip), Load Sample, or Paste</span>
-          <span class="cs-expander-caret" aria-hidden="true">▾</span>
-        </summary>
-        <div class="cs-expander-body">
-          <div class="cs-hub-grid">
-            <div class="cs-hub-left">
-              <label class="cs-field-label" for="file-upload">Upload Chat Export (.txt, .csv, or WhatsApp .zip · max 3 MB)</label>
-              <label class="cs-dropzone" id="dropzone" for="file-upload">
-                <input id="file-upload" type="file" accept=".txt,.csv,.zip" class="cs-file-input" />
-                <span class="cs-drop-title">Drop chat export here or click to browse</span>
-                <span id="file-name-hint" class="cs-drop-sub">Supports iOS/Android WhatsApp, Telegram, Slack CSV &amp; ZIP</span>
-              </label>
-            </div>
-            <div class="cs-hub-right">
-              <div class="cs-micro-head">Quick Actions</div>
-              <button id="sample-btn" class="cs-btn cs-btn-secondary cs-w-full" type="button">⚡ Load Sample Chat</button>
-              <button id="clear-draft-btn" class="cs-btn cs-btn-secondary cs-w-full" type="button">🗑️ Clear Draft</button>
-            </div>
-          </div>
-
-          <div class="cs-mt-md">
-            <label class="cs-field-label" for="transcript-input">Group Chat Transcript</label>
-            <textarea
-              id="transcript-input"
-              class="cs-textarea"
-              rows="5"
-              placeholder="Paste messages from WhatsApp (iOS/Android), Telegram, Slack, or CSV..."
-            ></textarea>
-          </div>
-
-          <div class="cs-hub-footer">
-            <p id="transcript-hint" class="cs-caption">Upload a file, paste a chat transcript, or click <strong>Load Sample Chat</strong> to begin.</p>
-            <button id="analyze-btn" class="cs-btn cs-btn-primary" type="button" disabled>🔍 Analyze Chat</button>
-          </div>
-        </div>
-      </details>
-
-      <!-- Empty Workspace State -->
-      <section id="empty-state" class="cs-showcase cs-empty-state">
-        <div id="empty-icon-slot" class="cs-empty-icon"></div>
-        <h2 class="cs-h2 cs-empty-title">Ready to launch your Intelligence Board</h2>
-        <p class="cs-subtitle cs-empty-sub">
-          Drop a WhatsApp, Slack, CSV, or ZIP chat log above — or launch the instant multilingual demo
-          to showcase every dashboard module in the sidebar to judges.
-        </p>
-        <button id="judge-demo-btn" class="cs-btn cs-btn-primary cs-btn-lg" type="button">
-          🚀 Launch Live Judge Demo (Sample Chat)
-        </button>
-        <div class="cs-empty-features">
-          <div class="cs-mini-feature"><strong>Schedule Clash Radar</strong><span>Normalizes AM/PM, dates &amp; Hinglish times</span></div>
-          <div class="cs-mini-feature"><strong>Multilingual NLP</strong><span>English, Hinglish/Hindi &amp; Tamil scripts</span></div>
-          <div class="cs-mini-feature"><strong>Kanban Action Center</strong><span>Checklist + 3-column priority board</span></div>
-          <div class="cs-mini-feature"><strong>Grounded AI Copilot</strong><span>Local citations or Gemini 2.5 Flash</span></div>
-        </div>
-      </section>
-
-      <!-- Active Workspace Views -->
-      <section id="workspace-area" hidden>
-        <div id="page-header" class="cs-page-header">
-          <div>
-            <p id="page-breadcrumb" class="cs-breadcrumb">Command Center / Executive Board</p>
-            <h2 id="page-title" class="cs-board-title">Executive Board</h2>
-          </div>
-          <button id="back-to-board-btn" class="cs-btn cs-btn-secondary cs-btn-sm" type="button" hidden>← Back to Board</button>
-        </div>
-
-        <div id="page-content" class="cs-page-content"></div>
-      </section>
-    </main>
-  </div>
-
-  <!-- Shared Tooltip for Interactive SVG Charts -->
-  <div id="chart-tooltip" class="cs-tooltip" role="tooltip" hidden></div>
-
-  <!-- Profile Settings Modal -->
-  <div id="profile-modal" class="cs-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title" hidden>
-    <div class="cs-modal">
-      <div class="cs-modal-head">
-        <div>
-          <p class="cs-eyebrow">Workspace Preferences</p>
-          <h2 id="profile-modal-title" class="cs-h2">Personalize Scoring Profile</h2>
-        </div>
-        <button id="profile-close-btn" class="cs-icon-btn" type="button" aria-label="Close profile dialog">✕</button>
-      </div>
-      <form id="profile-form" class="cs-form">
-        <div class="cs-form-grid">
-          <div class="cs-field">
-            <label class="cs-field-label" for="prof-in-name">Your Name *</label>
-            <input id="prof-in-name" class="cs-input" type="text" required maxlength="60" placeholder="e.g., Pranitha" />
-          </div>
-          <div class="cs-field">
-            <label class="cs-field-label" for="prof-in-role">Role / Focus Area *</label>
-            <input id="prof-in-role" class="cs-input" type="text" required maxlength="60" placeholder="e.g., Developer, Student, Lead" />
-          </div>
-          <div class="cs-field">
-            <label class="cs-field-label" for="prof-in-group">Primary Chat Context</label>
-            <select id="prof-in-group" class="cs-select">
-              <option>Work &amp; Project Teams</option>
-              <option>Communities &amp; Clubs</option>
-              <option>Students &amp; Study Groups</option>
-              <option>Family &amp; Events</option>
-            </select>
-          </div>
-          <div class="cs-field">
-            <label class="cs-field-label" for="prof-in-interests">Topics You Care About</label>
-            <input id="prof-in-interests" class="cs-input" type="text" placeholder="e.g., AI, Deadlines, Events, Budget" />
-          </div>
-        </div>
-        <div class="cs-field">
-          <label class="cs-field-label" for="prof-in-keywords">Priority Watch Keywords (comma-separated)</label>
-          <input id="prof-in-keywords" class="cs-input" type="text" placeholder="e.g., demo, deadline, clash, invite, link" />
-        </div>
-        <div class="cs-modal-actions">
-          <button id="profile-cancel-btn" class="cs-btn cs-btn-secondary" type="button">Cancel</button>
-          <button class="cs-btn cs-btn-primary" type="submit">Save Profile &amp; Apply</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <script src="/app.js"></script>
+<div id="tip" class="cs-tip" role="tooltip" hidden></div>
+<div id="prof-modal" class="cs-mo" role="dialog" aria-modal="true" aria-labelledby="pm-t" hidden>
+<div class="cs-mod">
+<div class="cs-between"><div><p class="cs-eye">Preferences</p><h2 id="pm-t" class="cs-h2">Personalize Scoring Profile</h2></div><button id="pm-x" class="cs-icon-btn" type="button" aria-label="Close">✕</button></div>
+<form id="prof-form" class="cs-col cs-mt2">
+<div class="cs-g2">
+<div><label class="cs-lbl" for="pi-n">Your Name *</label><input id="pi-n" class="cs-in" required maxlength="60"/></div>
+<div><label class="cs-lbl" for="pi-r">Role / Focus *</label><input id="pi-r" class="cs-in" required maxlength="60"/></div>
+<div><label class="cs-lbl" for="pi-g">Chat Context</label><select id="pi-g" class="cs-sel"><option>Work &amp; Project Teams</option><option>Communities &amp; Clubs</option><option>Students &amp; Study Groups</option><option>Family &amp; Events</option></select></div>
+<div><label class="cs-lbl" for="pi-i">Topics</label><input id="pi-i" class="cs-in" placeholder="AI, Deadlines, Events"/></div>
+</div>
+<div><label class="cs-lbl" for="pi-k">Priority Watch Keywords</label><input id="pi-k" class="cs-in" placeholder="demo, deadline, clash, link"/></div>
+<div class="cs-end"><button id="pm-c" class="cs-btn cs-sec" type="button">Cancel</button><button class="cs-btn cs-pri" type="submit">Save &amp; Apply</button></div>
+</form>
+</div>
+</div>
+<script src="/app.js"></script>
 </body>
 </html>
