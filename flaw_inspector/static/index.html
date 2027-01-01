@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChatSense Flaw Inspector</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero-header">
+      <div class="hero-title-group">
+        <span class="eyebrow">Automated Security, Logic, DB &amp; UI Auditor</span>
+        <h1>ChatSense Flaw Inspector</h1>
+        <p class="subtitle" id="target-meta">Scanning workspace...</p>
+      </div>
+      <div class="hero-actions">
+        <button type="button" id="btn-run-audit" class="btn btn-primary">Re-Run Audit</button>
+        <button type="button" id="btn-run-deep" class="btn btn-secondary">Run Deep Streamlit Test</button>
+        <button type="button" id="btn-export-md" class="btn btn-ghost">Export Markdown</button>
+        <button type="button" id="btn-export-json" class="btn btn-ghost">Export JSON</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="kpi-grid" aria-label="Audit Summary Metrics">
+        <button type="button" class="kpi-card kpi-total is-active" data-sev="ALL">
+          <span class="kpi-label">Active Flaws</span>
+          <span class="kpi-value" id="kpi-flaws">—</span>
+          <span class="kpi-sub" id="kpi-checks">of — checks</span>
+        </button>
+        <button type="button" class="kpi-card kpi-critical" data-sev="Critical">
+          <span class="kpi-label">Critical</span>
+          <span class="kpi-value" id="kpi-critical">—</span>
+          <span class="kpi-sub">Immediate crash / takeover</span>
+        </button>
+        <button type="button" class="kpi-card kpi-high" data-sev="High">
+          <span class="kpi-label">High</span>
+          <span class="kpi-value" id="kpi-high">—</span>
+          <span class="kpi-sub">Data leak / broken workflow</span>
+        </button>
+        <button type="button" class="kpi-card kpi-medium" data-sev="Medium">
+          <span class="kpi-label">Medium</span>
+          <span class="kpi-value" id="kpi-medium">—</span>
+          <span class="kpi-sub">Validation / WCAG / hygiene</span>
+        </button>
+        <button type="button" class="kpi-card kpi-low" data-sev="Low">
+          <span class="kpi-label">Low</span>
+          <span class="kpi-value" id="kpi-low">—</span>
+          <span class="kpi-sub">Polish &amp; dead code</span>
+        </button>
+      </section>
+
+      <section class="probe-panel" aria-labelledby="probe-heading">
+        <div class="panel-head">
+          <div>
+            <h2 id="probe-heading">Live Target &amp; Chrome DevTools (CDP) Probe</h2>
+            <p class="panel-desc">Inspect a running local ChatSense server and optionally attach to Chrome remote debugging (<code>--remote-debugging-port=9222</code>).</p>
+          </div>
+          <button type="button" id="btn-probe" class="btn btn-secondary">Probe Live Target</button>
+        </div>
+        <div class="probe-inputs">
+          <div class="field-group">
+            <label for="probe-target-url">Local ChatSense URL</label>
+            <input id="probe-target-url" type="url" value="http://127.0.0.1:8511" placeholder="http://127.0.0.1:8501">
+          </div>
+          <div class="field-group">
+            <label for="probe-cdp-url">Chrome DevTools (CDP) Endpoint</label>
+            <input id="probe-cdp-url" type="url" value="http://127.0.0.1:9222" placeholder="http://127.0.0.1:9222">
+          </div>
+        </div>
+        <div id="probe-output" class="probe-output" hidden></div>
+      </section>
+
+      <section id="deep-runtime-panel" class="probe-panel" aria-labelledby="deep-heading" hidden>
+        <div class="panel-head">
+          <div>
+            <h2 id="deep-heading">Headless Streamlit Runtime (AppTest) Results</h2>
+            <p class="panel-desc">Executes Gate 1 -&gt; Gate 2 -&gt; Gate 3 -&gt; Sample Chat -&gt; Sign Out on an isolated temporary SQLite database.</p>
+          </div>
+        </div>
+        <div id="deep-runtime-output" class="probe-output"></div>
+      </section>
+
+      <section class="controls-bar" aria-labelledby="findings-heading">
+        <div class="controls-top">
+          <h2 id="findings-heading">Detected Flaws &amp; Verification Evidence</h2>
+          <span class="results-counter" id="results-counter">Loading...</span>
+        </div>
+        <div class="filter-row">
+          <div class="field-group search-group">
+            <label for="search-input">Search Flaws</label>
+            <input id="search-input" type="search" placeholder="Search by ID, file, title, or evidence...">
+          </div>
+          <div class="field-group">
+            <label for="category-select">Category</label>
+            <select id="category-select">
+              <option value="ALL">All Categories</option>
+              <option value="Security & Auth">Security &amp; Auth</option>
+              <option value="Database & Persistence">Database &amp; Persistence</option>
+              <option value="Logic & NLP">Logic &amp; NLP</option>
+              <option value="UI, CSS & Accessibility">UI, CSS &amp; Accessibility</option>
+              <option value="Config & Hygiene">Config &amp; Hygiene</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="severity-select">Severity</label>
+            <select id="severity-select">
+              <option value="ALL">All Severities</option>
+              <option value="Critical">Critical</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="status-select">Status</label>
+            <select id="status-select">
+              <option value="FAIL">Failing Flaws Only</option>
+              <option value="ALL">All Checks</option>
+              <option value="PASS">Passed Checks Only</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section id="findings-list" class="findings-list" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
