@@ -306,6 +306,25 @@ def _check_security_auth(app_src: str, db_src: str, db_mod: Any) -> list[dict[st
         )
     )
 
+    # 7. CSV formula injection
+    csv_vuln = "_csv_safe_cell" not in app_src
+    ln_csv = _find_line(app_src, "def _build_csv_bytes")
+    findings.append(
+        _finding(
+            "SEC-07",
+            "CSV Export Formula Injection Risk",
+            "High",
+            "Security & Auth",
+            "FAIL" if csv_vuln else "PASS",
+            "app.py",
+            ln_csv,
+            "Unescaped cell values starting with `=`, `+`, `-`, or `@` can execute spreadsheet formulas in Excel or Google Sheets.",
+            f"CSV formula sanitizer present={not csv_vuln}.",
+            "Prefix risky leading characters with a single quote via `_csv_safe_cell`.",
+            _snippet(app_src, ln_csv),
+        )
+    )
+
     return findings
 
 
@@ -610,6 +629,28 @@ def _check_logic_nlp(app_src: str, ns: dict[str, Any]) -> list[dict[str, Any]]:
         )
     )
 
+    # 9. ZIP bomb / oversized upload cap
+    zbig = io.BytesIO()
+    with zipfile.ZipFile(zbig, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr("big.txt", b"A" * (6 * 1024 * 1024))
+    zbig_out = extract_upload(_FakeUpload("big.zip", zbig.getvalue()))
+    ln_max = _find_line(app_src, "MAX_UPLOAD_BYTES")
+    findings.append(
+        _finding(
+            "LOG-09",
+            "Unbounded ZIP Decompression / Upload Size DoS",
+            "High",
+            "Logic & NLP",
+            "FAIL" if len(zbig_out) > 5 * 1024 * 1024 else "PASS",
+            "app.py",
+            ln_max or ln_upload,
+            "Extracting uploaded `.zip` members without enforcing a size cap allows tiny compressed files to exhaust memory.",
+            f"6 MB compressed test payload extracted length={len(zbig_out)}.",
+            "Enforce `MAX_UPLOAD_BYTES` on raw upload size, zip header `file_size`, and bounded `zf.open().read(MAX_UPLOAD_BYTES + 1)`.",
+            _snippet(app_src, ln_max or ln_upload),
+        )
+    )
+
     return findings
 
 
@@ -751,6 +792,25 @@ def _check_ui_a11y(app_src: str) -> list[dict[str, Any]]:
             f"Trailing URL punctuation stripped={has_clean_url}; wildcard sidebar CSS at line {ln_css_star}.",
             "Strip trailing punctuation (`.,);]!?'\"`) from extracted URLs and scope CSS color overrides specifically instead of wildcard `* !important`.",
             _snippet(app_src, ln_url or ln_css_star),
+        )
+    )
+
+    # 8. Theme dropdown sync + unique SVG gradient IDs
+    syncs_select = 'st.session_state["theme_select"] = st.session_state.theme_mode' in app_src
+    unique_svg = "def _logo_svg(" in app_src
+    findings.append(
+        _finding(
+            "UI-08",
+            "Theme Dropdown Desync on Dark Toggle & Duplicate Inline SVG Gradient IDs",
+            "Low",
+            "UI, CSS & Accessibility",
+            "FAIL" if not (syncs_select and unique_svg) else "PASS",
+            "app.py",
+            ln_tog,
+            "Toggling Dark Mode left `theme_select`/`gate1_theme_select` displaying the previous theme name, and repeating `id='csGrad'` created duplicate SVG DOM IDs.",
+            f"Syncs selectbox on toggle={syncs_select}; unique SVG gradient helper={unique_svg}.",
+            "Sync `theme_select`/`gate1_theme_select` inside `_sync_theme_from_toggle` and use `_logo_svg(uid)` for unique gradient IDs.",
+            _snippet(app_src, ln_tog),
         )
     )
 
@@ -952,13 +1012,25 @@ def _is_loopback(url: str) -> bool:
     return parsed.scheme in ("http", "https") and parsed.hostname in ("127.0.0.1", "localhost", "::1")
 
 
+class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Block HTTP redirects during loopback probes to prevent redirect-based SSRF."""
+
+    def redirect_request(self, req: Any, fp: Any, code: int, msg: str, headers: Any, newurl: str) -> None:
+        return None
+
+
 def _fetch_http(url: str) -> tuple[int, dict[str, str], str]:
-    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), _NoRedirectHandler())
     req = urllib.request.Request(url, headers={"User-Agent": "ChatSense-FlawInspector/1.0"})
-    with opener.open(req, timeout=5.0) as resp:
-        headers = {k.lower(): v for k, v in resp.headers.items()}
-        body = resp.read().decode("utf-8", errors="replace")
-        return resp.status, headers, body
+    try:
+        with opener.open(req, timeout=5.0) as resp:
+            headers = {k.lower(): v for k, v in resp.headers.items()}
+            body = resp.read(2_000_000).decode("utf-8", errors="replace")
+            return resp.status, headers, body
+    except urllib.error.HTTPError as exc:
+        headers = {k.lower(): v for k, v in (exc.headers.items() if exc.headers else [])}
+        body = exc.read(200_000).decode("utf-8", errors="replace") if exc.fp else ""
+        return exc.code, headers, body
 
 
 async def probe_live_target(target_url: str, cdp_url: str = "http://127.0.0.1:9222") -> dict[str, Any]:

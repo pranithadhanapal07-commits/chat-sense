@@ -198,6 +198,9 @@ async function runAudit(deep) {
 
   try {
     const resp = await fetch(`/api/audit?deep=${deep ? "true" : "false"}`, { method: "POST" });
+    if (!resp.ok) {
+      throw new Error(`HTTP ${resp.status}`);
+    }
     const data = await resp.json();
     currentReport = data;
     renderSummary(data);

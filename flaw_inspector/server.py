@@ -62,7 +62,9 @@ async def api_probe(request: Request) -> JSONResponse:
     try:
         body = await request.json()
     except Exception:
-        body = {}
+        return JSONResponse({"ok": False, "error": "Invalid JSON request body."}, status_code=400)
+    if not isinstance(body, dict):
+        return JSONResponse({"ok": False, "error": "Request body must be a JSON object."}, status_code=400)
     target_url = str(body.get("target_url") or "http://127.0.0.1:8501").strip()
     cdp_url = str(body.get("cdp_url") or "http://127.0.0.1:9222").strip()
     result = await probe_live_target(target_url, cdp_url)

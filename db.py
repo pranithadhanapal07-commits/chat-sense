@@ -25,8 +25,8 @@ DUMMY_HASH = (
 
 
 def get_conn() -> sqlite3.Connection:
-    """Open a SQLite connection with row factory and foreign keys enforced."""
-    conn = sqlite3.connect(DB_PATH, check_same_thread=False)
+    """Open a SQLite connection with timeout, row factory, and foreign keys enforced."""
+    conn = sqlite3.connect(DB_PATH, timeout=10.0, check_same_thread=False)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
     return conn
@@ -81,6 +81,7 @@ def _ensure_column(conn: sqlite3.Connection, table: str, col: str, ddl: str) -> 
 def init_db() -> None:
     """Initialize and safely migrate SQLite tables."""
     with get_conn() as conn:
+        conn.execute("PRAGMA journal_mode = WAL")
         conn.execute(
             """
             CREATE TABLE IF NOT EXISTS users (
@@ -177,23 +178,24 @@ def register_user(email: str, password: str) -> tuple[bool, str]:
         return False, "Password must be at least 6 characters long."
 
     now_str = _utc_now().isoformat()
+    dup_msg = "Could not complete registration with this Email ID. Please Sign In or reset your password."
     with get_conn() as conn:
         existing = conn.execute(
             "SELECT email FROM users WHERE email = ?", (clean_email,)
         ).fetchone()
         if existing:
-            return (
-                False,
-                "Could not complete registration with this Email ID. Please Sign In or reset your password.",
-            )
+            return False, dup_msg
 
-        conn.execute(
-            """
-            INSERT INTO users (email, password_hash, created_at)
-            VALUES (?, ?, ?)
-            """,
-            (clean_email, _hash_password(password), now_str),
-        )
+        try:
+            conn.execute(
+                """
+                INSERT INTO users (email, password_hash, created_at)
+                VALUES (?, ?, ?)
+                """,
+                (clean_email, _hash_password(password), now_str),
+            )
+        except sqlite3.IntegrityError:
+            return False, dup_msg
     return True, "Account created! Please complete your basic details."
 
 
