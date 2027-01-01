@@ -935,6 +935,8 @@ def _run_deep_apptest_check() -> dict[str, Any]:
             at.button(key="hub_scan_btn").click()
             at.run()
             feed_len = len(at.session_state["analyzed_feed"])
+            at.button(key="nav_copilot").click()
+            at.run()
             at.button(key="p_sum_btn").click()
             at.run()
             ai_before = len(at.session_state["ai_messages"])

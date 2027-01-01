@@ -113,6 +113,7 @@ st.session_state.setdefault("raw_transcript", "")
 st.session_state.setdefault("hub_text_area", "")
 st.session_state.setdefault("analyzed_feed", [])
 st.session_state.setdefault("active_session_id", 0)
+st.session_state.setdefault("active_page", "Executive Board")
 st.session_state.setdefault("uploader_nonce", 0)
 st.session_state.setdefault("last_uploaded_sig", None)
 st.session_state.setdefault("ai_messages", list(DEFAULT_AI_MESSAGES))
@@ -127,6 +128,7 @@ def _reset_user_session() -> None:
     st.session_state.hub_text_area = ""
     st.session_state.analyzed_feed = []
     st.session_state.active_session_id = 0
+    st.session_state.active_page = "Executive Board"
     st.session_state.reset_target_email = ""
     st.session_state.last_uploaded_sig = None
     st.session_state.custom_gemini_key = ""
@@ -1356,6 +1358,97 @@ header[data-testid="stHeader"] {{
     letter-spacing: 0.04em;
     color: {T['text_muted']};
 }}
+/* Bold Judge-Ready Sidebar Navigation */
+[data-testid="stSidebar"] .stButton > button {{
+    font-size: 1rem !important;
+    font-weight: 800 !important;
+    padding: 0.62rem 0.9rem !important;
+    justify-content: flex-start !important;
+    text-align: left !important;
+    letter-spacing: 0.01em !important;
+}}
+.cs-nav-label {{
+    font-size: 0.9rem;
+    font-weight: 850;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: {T['accent_text']};
+    margin: 0.2rem 0 0.45rem 0;
+}}
+.cs-board-title {{
+    font-size: 1.72rem;
+    font-weight: 850;
+    letter-spacing: -0.025em;
+    color: {T['text_main']};
+    margin: 0.1rem 0 0.15rem 0;
+    line-height: 1.18;
+}}
+.cs-breadcrumb {{
+    font-size: 0.9rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: {T['accent_text']};
+    margin: 0;
+}}
+.cs-module-card {{
+    background: {T['surface']};
+    border: 1px solid {T['border']};
+    border-top: 4px solid {T['btn_grad_start']};
+    border-radius: 16px;
+    padding: 1.15rem 1.25rem;
+    margin-bottom: 0.45rem;
+    box-shadow: {T['shadow']};
+}}
+.cs-module-card-alt {{
+    border-top-color: {T['btn_grad_end']};
+}}
+.cs-module-top {{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.55rem;
+}}
+.cs-module-name {{
+    font-size: 1.28rem;
+    font-weight: 850;
+    letter-spacing: -0.015em;
+    color: {T['text_main']};
+    margin: 0;
+    line-height: 1.22;
+}}
+.cs-module-desc {{
+    font-size: 0.98rem;
+    font-weight: 500;
+    color: {T['text_muted']};
+    margin: 0.3rem 0 0 0;
+    line-height: 1.45;
+}}
+.cs-kanban-head {{
+    font-size: 1.06rem;
+    font-weight: 850;
+    color: {T['text_main']};
+    padding: 0.55rem 0.85rem;
+    border-radius: 10px;
+    background: {T['sec_bg']};
+    border: 1px solid {T['border_soft']};
+    border-left: 5px solid {T['accent']};
+    margin-bottom: 0.65rem;
+}}
+.cs-kanban-head-red {{ border-left-color: {T['clash_border']}; }}
+.cs-kanban-head-amber {{ border-left-color: {T['warn_border']}; }}
+.cs-kanban-head-green {{ border-left-color: {T['ok_border']}; }}
+.cs-kanban-card {{
+    background: {T['surface_alt']};
+    border: 1px solid {T['border_soft']};
+    border-radius: 11px;
+    padding: 0.72rem 0.85rem;
+    margin-bottom: 0.5rem;
+    color: {T['text_main']};
+    font-size: 0.94rem;
+    line-height: 1.45;
+}}
 @media (prefers-reduced-motion: reduce) {{
     *, *::before, *::after {{
         animation: none !important;
@@ -2498,37 +2591,90 @@ elif st.session_state.user_profile is None or st.session_state.editing_profile:
                         st.rerun()
 
 # ==========================================
-# GATE 3: ADVANCED COMMAND CENTER WORKSPACE
+# GATE 3: ADVANCED SIDEBAR COMMAND CENTER
 # ==========================================
 else:
     prof = st.session_state.user_profile
     current_email = st.session_state.auth_email
     has_gemini = bool(get_gemini_api_key())
     saved_chats = db.list_chat_sessions(current_email)
+    feed = st.session_state.analyzed_feed
+    has_feed = bool(feed)
+    active_sid = int(st.session_state.get("active_session_id") or 0)
+
+    # Pre-compute shared intelligence slices for BOTH sidebar badges and board pages
+    priority_items = [
+        x for x in feed
+        if x["category"] in ("Urgent & Deadlines", "Schedule Clash") or x["score"] >= 70
+    ] if has_feed else []
+    upcoming_items = [x for x in feed if is_upcoming_item(x)] if has_feed else []
+    link_items = [
+        x for x in feed
+        if x["category"] == "Events & Opportunities" or x["has_link"]
+    ] if has_feed else []
+    chatter_items = [x for x in feed if x["category"] == "General Chatter"] if has_feed else []
+    clashes_hdr = find_schedule_clashes(feed) if has_feed else []
+    all_action_items = [x for x in feed if x["score"] >= 50] if has_feed else []
+    completed_actions = 0
+    for entry in all_action_items:
+        _dg = hashlib.sha256(f"{entry['sender'].lower()}|{entry['message']}".encode("utf-8")).hexdigest()
+        if db.get_task_done(f"task_{_dg}", user_email=current_email, session_id=active_sid):
+            completed_actions += 1
+
+    NAV_ITEMS = [
+        ("Executive Board", "nav_board", f"🏠  EXECUTIVE BOARD"),
+        ("Executive Triage", "nav_triage", f"⚡  EXECUTIVE TRIAGE ({len(priority_items)})" if has_feed else "⚡  EXECUTIVE TRIAGE"),
+        ("Events & Links", "nav_links", f"🔗  EVENTS & LINKS ({len(link_items)})" if has_feed else "🔗  EVENTS & LINKS"),
+        ("Analytics Studio", "nav_analytics", "📊  ANALYTICS STUDIO"),
+        ("Smart Explorer", "nav_explorer", f"🎛️  SMART EXPLORER ({len(feed)})" if has_feed else "🎛️  SMART EXPLORER"),
+        ("Action Center", "nav_actions", f"✅  ACTION CENTER ({completed_actions}/{len(all_action_items)})" if has_feed else "✅  ACTION CENTER"),
+        ("AI Copilot & Export", "nav_copilot", "✨  AI COPILOT & EXPORT"),
+    ]
+    valid_pages = {p for p, _, _ in NAV_ITEMS}
+    if st.session_state.active_page not in valid_pages:
+        st.session_state.active_page = "Executive Board"
+    current_page = st.session_state.active_page
+
+    def _activate_page(page_name: str) -> None:
+        st.session_state.active_page = page_name
+        st.rerun()
 
     with st.sidebar:
         sb_brand = (
             f'<div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.65rem;">'
             f'<div style="display:flex; align-items:center; gap:0.6rem;">'
             f'{_logo_svg("csGrad_sb")}'
-            f'<div><div style="font-weight:850; font-size:1.28rem; color:{T["text_main"]}; line-height:1.15;">ChatSense</div>'
-            f'<div style="font-size:0.9rem; color:{T["accent_text"]}; font-weight:750;">Command Center</div></div>'
+            f'<div><div style="font-weight:850; font-size:1.32rem; color:{T["text_main"]}; line-height:1.15;">ChatSense</div>'
+            f'<div style="font-size:0.9rem; color:{T["accent_text"]}; font-weight:800;">Command Center</div></div>'
             f'</div>'
             f'</div>'
         )
         st.markdown(sb_brand, unsafe_allow_html=True)
 
-        topic_chips = "".join(f'<span class="cs-chip cs-chip-blue">{html.escape(t)}</span>' for t in prof.get("interests", [])[:5])
-        kw_chips = "".join(f'<span class="cs-chip">{html.escape(k)}</span>' for k in prof.get("keywords", [])[:5])
+        # Bold, always-visible Sidebar Module Navigation
+        st.markdown('<p class="cs-nav-label">Dashboard Modules</p>', unsafe_allow_html=True)
+        for page_name, btn_key, btn_label in NAV_ITEMS:
+            is_active = current_page == page_name
+            if st.button(
+                btn_label,
+                key=btn_key,
+                type="primary" if is_active else "secondary",
+                use_container_width=True,
+            ):
+                _activate_page(page_name)
+
+        st.divider()
+        topic_chips = "".join(f'<span class="cs-chip cs-chip-blue">{html.escape(t)}</span>' for t in prof.get("interests", [])[:4])
+        kw_chips = "".join(f'<span class="cs-chip">{html.escape(k)}</span>' for k in prof.get("keywords", [])[:4])
         prof_card_html = (
-            f'<div style="background:{T["surface_alt"]}; border:1px solid {T["border_soft"]}; border-radius:13px; padding:0.85rem; margin-bottom:0.75rem;">'
-            f'<div style="display:flex; align-items:center; gap:0.65rem; margin-bottom:0.55rem;">'
+            f'<div style="background:{T["surface_alt"]}; border:1px solid {T["border_soft"]}; border-radius:13px; padding:0.85rem; margin-bottom:0.65rem;">'
+            f'<div style="display:flex; align-items:center; gap:0.65rem; margin-bottom:0.45rem;">'
             f'<span class="cs-avatar">{html.escape(_initials(prof["name"]))}</span>'
             f'<div style="min-width:0;">'
             f'<div style="font-weight:800; font-size:1.06rem; color:{T["text_main"]}; overflow-wrap:anywhere;">{html.escape(prof["name"])}</div>'
-            f'<div style="font-size:0.86rem; color:{T["text_muted"]}; overflow-wrap:anywhere;">{html.escape(current_email)}</div>'
+            f'<div style="font-size:0.85rem; color:{T["text_muted"]}; overflow-wrap:anywhere;">{html.escape(current_email)}</div>'
             f'</div></div>'
-            f'<div style="font-size:0.88rem; font-weight:600; color:{T["text_muted"]}; margin-bottom:0.5rem;">{html.escape(prof["role_focus"])} · {html.escape(prof["group_type"])}</div>'
+            f'<div style="font-size:0.88rem; font-weight:650; color:{T["text_muted"]}; margin-bottom:0.45rem;">{html.escape(prof["role_focus"])} · {html.escape(prof["group_type"])}</div>'
             f'<div class="cs-chip-row">{topic_chips or "<span class=\"cs-chip\">All Topics</span>"}</div>'
             f'<div class="cs-chip-row" style="margin-top:0.35rem;">{kw_chips or "<span class=\"cs-chip\">Smart Default</span>"}</div>'
             f'</div>'
@@ -2548,6 +2694,7 @@ else:
                 st.session_state.uploader_nonce = int(st.session_state.get("uploader_nonce", 0)) + 1
                 st.session_state.analyzed_feed = []
                 st.session_state.active_session_id = 0
+                st.session_state.active_page = "Executive Board"
                 st.rerun()
 
         st.divider()
@@ -2575,6 +2722,7 @@ else:
                     st.session_state.hub_text_area = raw_txt
                     st.session_state.analyzed_feed = feed_data
                     st.session_state.active_session_id = sid
+                    st.session_state.active_page = "Executive Board"
                     st.rerun()
             with h2:
                 if st.button("🗑️ Delete", key="sb_del_db", use_container_width=True):
@@ -2592,9 +2740,6 @@ else:
             st.rerun()
 
     # Executive Header / Status Strip
-    feed = st.session_state.analyzed_feed
-    has_feed = bool(feed)
-    clashes_hdr = find_schedule_clashes(feed) if has_feed else []
     ai_badge = (
         f'<span class="cs-pill cs-pill-ok"><span class="cs-live-dot"></span>Gemini 2.5 Flash</span>'
         if has_gemini
@@ -2621,7 +2766,7 @@ else:
     )
     st.markdown(hero_ws, unsafe_allow_html=True)
 
-    # Section A: Ingestion & Pre-Scan Diagnostics
+    # Section A: Ingestion Hub (Expanded when empty or on Executive Board before analysis)
     with st.expander("📥 Chat Input Hub — Upload (.txt / .csv / .zip), Load Sample, or Paste", expanded=not has_feed):
         up_col, act_col = st.columns([2.8, 1.2], gap="medium")
         with up_col:
@@ -2697,108 +2842,189 @@ else:
                         user_email=current_email,
                     )
                     st.session_state.active_session_id = new_sid
+                    st.session_state.active_page = "Executive Board"
                     st.rerun()
 
-    # Empty Workspace State
+    # Empty Workspace State with One-Click Live Judge Demo
     if not has_feed:
         empty_html = (
             f'<div class="cs-showcase" style="text-align:center; padding:2.2rem 1.5rem; margin-top:0.5rem;">'
-            f'<div class="cs-feature-icon" style="width:44px; height:44px; border-radius:12px; margin-bottom:0.65rem;">{ICON_SPARK}</div>'
-            f'<h2 class="cs-h2" style="font-size:1.58rem;">Ready to analyze your first chat</h2>'
-            f'<p class="cs-subtitle" style="max-width:520px; margin:0.35rem auto 0 auto;">'
-            f'Load the sample conversation or drop your WhatsApp/Slack export above to unlock executive triage, '
-            f'schedule clash radar, visual analytics, and grounded AI Q&amp;A.</p>'
+            f'<div class="cs-feature-icon" style="width:48px; height:48px; border-radius:14px; margin-bottom:0.75rem;">{ICON_SPARK}</div>'
+            f'<h2 class="cs-h2" style="font-size:1.72rem;">Ready to launch your Intelligence Board</h2>'
+            f'<p class="cs-subtitle" style="max-width:600px; margin:0.4rem auto 0 auto;">'
+            f'Drop a WhatsApp, Slack, CSV, or ZIP chat log above — or launch the instant multilingual demo '
+            f'to showcase every dashboard module in the sidebar to judges.</p>'
             f'</div>'
         )
         st.markdown(empty_html, unsafe_allow_html=True)
+        _, demo_mid, _ = st.columns([1.2, 1.8, 1.2])
+        with demo_mid:
+            st.write("")
+
+            def _launch_judge_demo() -> None:
+                st.session_state.raw_transcript = SAMPLE_UNIVERSAL_CHAT
+                st.session_state.hub_text_area = SAMPLE_UNIVERSAL_CHAT
+                analyzed = parse_and_score_chat(SAMPLE_UNIVERSAL_CHAT, prof)
+                st.session_state.analyzed_feed = analyzed
+                new_sid = db.save_chat_session(
+                    "Live Judge Demo (Sample Chat)",
+                    SAMPLE_UNIVERSAL_CHAT,
+                    analyzed,
+                    user_email=current_email,
+                )
+                st.session_state.active_session_id = new_sid
+                st.session_state.active_page = "Executive Board"
+
+            st.button(
+                "🚀 Launch Live Judge Demo (Sample Chat)",
+                type="primary",
+                key="judge_demo_btn",
+                on_click=_launch_judge_demo,
+                use_container_width=True,
+            )
     else:
-        active_sid = int(st.session_state.get("active_session_id") or 0)
-        priority_items = [
-            x for x in feed
-            if x["category"] in ("Urgent & Deadlines", "Schedule Clash") or x["score"] >= 70
-        ]
-        upcoming_items = [x for x in feed if is_upcoming_item(x)]
-        link_items = [
-            x for x in feed
-            if x["category"] == "Events & Opportunities" or x["has_link"]
-        ]
-        chatter_items = [x for x in feed if x["category"] == "General Chatter"]
         clashes = clashes_hdr
         avg_score = round(sum(x["score"] for x in feed) / len(feed))
         signal_pct = round(((len(feed) - len(chatter_items)) / len(feed)) * 100)
         unique_senders = len({x["sender"] for x in feed})
+        link_url_count = sum(1 for x in feed if x["has_link"])
+        done_pct = round((completed_actions / len(all_action_items)) * 100) if all_action_items else 0
 
-        # Executive KPI Deck
-        st.markdown('<h2 class="cs-h2" style="margin:0.35rem 0 0.65rem 0;">Intelligence Overview</h2>', unsafe_allow_html=True)
-        k1, k2, k3, k4 = st.columns(4)
-        with k1:
-            st.markdown(
-                f'<div class="cs-kpi"><div class="cs-kpi-top"><span class="cs-kpi-label">Messages Scanned</span><span class="cs-kpi-ico">{ICON_MSG}</span></div>'
-                f'<div class="cs-kpi-num">{len(feed)}</div><div class="cs-kpi-sub">{unique_senders} unique senders · avg {avg_score}%</div></div>',
-                unsafe_allow_html=True,
-            )
-        with k2:
-            st.markdown(
-                f'<div class="cs-kpi"><div class="cs-kpi-top"><span class="cs-kpi-label">Priority &amp; Clashes</span><span class="cs-kpi-ico cs-kpi-ico-red">{ICON_ALERT}</span></div>'
-                f'<div class="cs-kpi-num">{len(priority_items)}</div><div class="cs-kpi-sub">{len(clashes)} clash slot(s) detected</div></div>',
-                unsafe_allow_html=True,
-            )
-        with k3:
-            st.markdown(
-                f'<div class="cs-kpi"><div class="cs-kpi-top"><span class="cs-kpi-label">Scheduled Timeline</span><span class="cs-kpi-ico cs-kpi-ico-amber">{ICON_CAL}</span></div>'
-                f'<div class="cs-kpi-num">{len(upcoming_items)}</div><div class="cs-kpi-sub">Ready for .ics calendar sync</div></div>',
-                unsafe_allow_html=True,
-            )
-        with k4:
-            st.markdown(
-                f'<div class="cs-kpi"><div class="cs-kpi-top"><span class="cs-kpi-label">Events &amp; Links</span><span class="cs-kpi-ico cs-kpi-ico-green">{ICON_LINK}</span></div>'
-                f'<div class="cs-kpi-num">{len(link_items)}</div><div class="cs-kpi-sub">{sum(1 for x in feed if x["has_link"])} direct URLs extracted</div></div>',
-                unsafe_allow_html=True,
-            )
-
-        # Signal-to-Noise Bar
-        st.markdown(
-            f'<div class="cs-signal-bar">'
-            f'<div class="cs-signal-head">'
-            f'<span>Signal-to-Noise Ratio: {signal_pct}% Actionable ({len(feed) - len(chatter_items)} signal / {len(chatter_items)} chatter)</span>'
-            f'<span>Avg Relevance: {avg_score}%</span>'
-            f'</div>'
-            f'<div class="cs-meter-track"><div class="cs-meter-fill" style="width:{signal_pct}%; background:linear-gradient(90deg, {T["btn_grad_start"]}, {T["btn_grad_end"]});"></div></div>'
-            f'</div>',
-            unsafe_allow_html=True,
-        )
-
-        # Clash Radar Banner
-        if clashes:
-            for slot_name, ev_list in clashes:
-                grid_cards = "".join(
-                    f'<div class="cs-clash-item"><strong>{html.escape(ev["sender"])}</strong><br>{html.escape(ev["message"])}</div>'
-                    for ev in ev_list
-                )
+        # Active Page Breadcrumb & Header
+        if current_page != "Executive Board":
+            bc_l, bc_r = st.columns([3.5, 1.2])
+            with bc_l:
                 st.markdown(
-                    f'<div class="cs-clash-panel">'
-                    f'<strong>🚨 Schedule Clash Radar — {html.escape(slot_name)} ({len(ev_list)} conflicting events)</strong>'
-                    f'<div class="cs-clash-grid">{grid_cards}</div>'
-                    f'</div>',
+                    f'<p class="cs-breadcrumb">Command Center / {html.escape(current_page)}</p>'
+                    f'<h2 class="cs-board-title">{html.escape(current_page)}</h2>',
                     unsafe_allow_html=True,
                 )
-        else:
+            with bc_r:
+                st.write("")
+                if st.button("← Back to Board", key="back_to_board_btn", type="secondary", use_container_width=True):
+                    _activate_page("Executive Board")
+
+        # ==========================================
+        # PAGE 1: EXECUTIVE BOARD (JUDGE LANDING VIEW)
+        # ==========================================
+        if current_page == "Executive Board":
             st.markdown(
-                f'<div class="cs-allclear">{ICON_CHECK} All Clear — Zero overlapping schedule conflicts detected across parsed dates &amp; times.</div>',
+                '<p class="cs-breadcrumb">Command Center / Executive Board</p>'
+                '<h2 class="cs-board-title">Executive Board</h2>',
                 unsafe_allow_html=True,
             )
 
-        # Command Center Tabs
-        tab_priorities, tab_links, tab_analytics, tab_filters, tab_checklist, tab_ai_export = st.tabs([
-            "⚡ Executive Triage",
-            "🔗 Events & Links",
-            "📊 Analytics Studio",
-            "🎛️ Smart Explorer",
-            "✅ Action Center",
-            "✨ AI Copilot & Export",
-        ])
+            k1, k2, k3, k4 = st.columns(4)
+            with k1:
+                st.markdown(
+                    f'<div class="cs-kpi"><div class="cs-kpi-top"><span class="cs-kpi-label">Messages Scanned</span><span class="cs-kpi-ico">{ICON_MSG}</span></div>'
+                    f'<div class="cs-kpi-num">{len(feed)}</div><div class="cs-kpi-sub">{unique_senders} senders · avg {avg_score}%</div></div>',
+                    unsafe_allow_html=True,
+                )
+            with k2:
+                st.markdown(
+                    f'<div class="cs-kpi"><div class="cs-kpi-top"><span class="cs-kpi-label">Priority &amp; Clashes</span><span class="cs-kpi-ico cs-kpi-ico-red">{ICON_ALERT}</span></div>'
+                    f'<div class="cs-kpi-num">{len(priority_items)}</div><div class="cs-kpi-sub">{len(clashes)} clash slot(s)</div></div>',
+                    unsafe_allow_html=True,
+                )
+            with k3:
+                st.markdown(
+                    f'<div class="cs-kpi"><div class="cs-kpi-top"><span class="cs-kpi-label">Scheduled Timeline</span><span class="cs-kpi-ico cs-kpi-ico-amber">{ICON_CAL}</span></div>'
+                    f'<div class="cs-kpi-num">{len(upcoming_items)}</div><div class="cs-kpi-sub">Ready for .ics sync</div></div>',
+                    unsafe_allow_html=True,
+                )
+            with k4:
+                st.markdown(
+                    f'<div class="cs-kpi"><div class="cs-kpi-top"><span class="cs-kpi-label">Events &amp; Links</span><span class="cs-kpi-ico cs-kpi-ico-green">{ICON_LINK}</span></div>'
+                    f'<div class="cs-kpi-num">{len(link_items)}</div><div class="cs-kpi-sub">{link_url_count} direct URLs</div></div>',
+                    unsafe_allow_html=True,
+                )
 
-        with tab_priorities:
+            st.markdown(
+                f'<div class="cs-signal-bar">'
+                f'<div class="cs-signal-head">'
+                f'<span>Signal-to-Noise Ratio: {signal_pct}% Actionable ({len(feed) - len(chatter_items)} signal / {len(chatter_items)} chatter)</span>'
+                f'<span>Action Progress: {done_pct}% ({completed_actions}/{len(all_action_items)})</span>'
+                f'</div>'
+                f'<div class="cs-meter-track"><div class="cs-meter-fill" style="width:{signal_pct}%; background:linear-gradient(90deg, {T["btn_grad_start"]}, {T["btn_grad_end"]});"></div></div>'
+                f'</div>',
+                unsafe_allow_html=True,
+            )
+
+            if clashes:
+                for slot_name, ev_list in clashes:
+                    grid_cards = "".join(
+                        f'<div class="cs-clash-item"><strong>{html.escape(ev["sender"])}</strong><br>{html.escape(ev["message"])}</div>'
+                        for ev in ev_list
+                    )
+                    st.markdown(
+                        f'<div class="cs-clash-panel">'
+                        f'<strong>🚨 Schedule Clash Radar — {html.escape(slot_name)} ({len(ev_list)} conflicting events)</strong>'
+                        f'<div class="cs-clash-grid">{grid_cards}</div>'
+                        f'</div>',
+                        unsafe_allow_html=True,
+                    )
+            else:
+                st.markdown(
+                    f'<div class="cs-allclear">{ICON_CHECK} All Clear — Zero overlapping schedule conflicts detected across parsed dates &amp; times.</div>',
+                    unsafe_allow_html=True,
+                )
+
+            st.markdown('<h3 class="cs-sec-head" style="margin-top:0.35rem;"><span>Explore All Dashboard Modules</span><span class="cs-chip cs-chip-blue">6 Modules Live</span></h3>', unsafe_allow_html=True)
+
+            board_modules = [
+                ("Executive Triage", "board_triage", "⚡", f"{len(priority_items)} Urgent", "cs-chip-danger", "Ranked priority alerts paired with a chronological timeline & .ics calendar export."),
+                ("Events & Links", "board_links", "🔗", f"{len(link_items)} Found", "cs-chip-ok", "Extracted hackathons, bootcamps, RSVPs, domain badges & direct launch links."),
+                ("Analytics Studio", "board_analytics", "📊", "5 Visuals + Matrix", "cs-chip-blue", "Interactive Altair charts, score histogram, language mix & contributor leaderboard."),
+                ("Smart Explorer", "board_explorer", "🎛️", f"{len(feed)} Messages", "cs-chip-warn", "Multi-facet category, language, keyword & sort filters with filtered CSV export."),
+                ("Action Center", "board_actions", "✅", f"{completed_actions}/{len(all_action_items)} Done", "cs-chip-ok", "Switch between persistent per-session Checklist and visual Priority Kanban Board."),
+                ("AI Copilot & Export", "board_copilot", "✨", "Gemini + Local", "cs-chip-blue", "Grounded Q&A with citations, quick prompts & one-click .txt / .csv / .ics export."),
+            ]
+
+            for row_start in (0, 2, 4):
+                mc1, mc2 = st.columns(2, gap="medium")
+                for col, item_idx in ((mc1, row_start), (mc2, row_start + 1)):
+                    p_name, b_key, ico, pill_txt, pill_cls, desc = board_modules[item_idx]
+                    alt_cls = " cs-module-card-alt" if item_idx % 2 == 1 else ""
+                    with col:
+                        st.markdown(
+                            f'<div class="cs-module-card{alt_cls}">'
+                            f'<div class="cs-module-top">'
+                            f'<p class="cs-module-name">{ico} {html.escape(p_name)}</p>'
+                            f'<span class="cs-chip {pill_cls}">{html.escape(pill_txt)}</span>'
+                            f'</div>'
+                            f'<p class="cs-module-desc">{html.escape(desc)}</p>'
+                            f'</div>',
+                            unsafe_allow_html=True,
+                        )
+                        if st.button(f"Open {p_name} →", key=b_key, type="secondary", use_container_width=True):
+                            _activate_page(p_name)
+
+            st.write("")
+            pv1, pv2 = st.columns([1.35, 1], gap="medium")
+            with pv1:
+                with st.container(border=True):
+                    st.markdown('<h3 class="cs-sec-head"><span>Top 3 Priority Snapshot</span><span class="cs-chip cs-chip-danger">Live</span></h3>', unsafe_allow_html=True)
+                    for idx, entry in enumerate((priority_items or feed)[:3]):
+                        render_message_card(entry, tone="urgent", card_id=f"bd_{idx}")
+            with pv2:
+                with st.container(border=True):
+                    st.markdown('<h3 class="cs-sec-head"><span>Top Active Contributors</span></h3>', unsafe_allow_html=True)
+                    for sender, cnt in Counter(x["sender"] for x in feed).most_common(5):
+                        s_msgs = [x for x in feed if x["sender"] == sender]
+                        s_avg = round(sum(x["score"] for x in s_msgs) / len(s_msgs))
+                        st.markdown(
+                            f'<div class="cs-kanban-card" style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">'
+                            f'<span style="display:flex; align-items:center; gap:0.55rem;"><span class="cs-avatar cs-avatar-sm">{html.escape(_initials(sender))}</span><strong>{html.escape(sender)}</strong></span>'
+                            f'<span class="cs-chip cs-chip-blue">{cnt} msg · {s_avg}%</span>'
+                            f'</div>',
+                            unsafe_allow_html=True,
+                        )
+
+        # ==========================================
+        # PAGE 2: EXECUTIVE TRIAGE
+        # ==========================================
+        elif current_page == "Executive Triage":
             col_p, col_s = st.columns([1.15, 1], gap="medium")
             with col_p:
                 with st.container(border=True):
@@ -2826,7 +3052,10 @@ else:
                     else:
                         st.info("No upcoming time-bound items found.")
 
-        with tab_links:
+        # ==========================================
+        # PAGE 3: EVENTS & LINKS
+        # ==========================================
+        elif current_page == "Events & Links":
             with st.container(border=True):
                 st.markdown(f'<h3 class="cs-sec-head"><span>Events, Opportunities &amp; External Links</span><span class="cs-chip cs-chip-ok">{len(link_items)}</span></h3>', unsafe_allow_html=True)
                 if link_items:
@@ -2837,12 +3066,15 @@ else:
                 else:
                     st.info("No links or event announcements found.")
 
-        with tab_analytics:
+        # ==========================================
+        # PAGE 4: ANALYTICS STUDIO + SPEAKER MATRIX
+        # ==========================================
+        elif current_page == "Analytics Studio":
             with st.container(border=True):
-                st.markdown('<h3 class="cs-sec-head"><span>Analytics Studio — Visual Breakdown &amp; Insights</span></h3>', unsafe_allow_html=True)
+                st.markdown('<h3 class="cs-sec-head"><span>Analytics Studio — Visual Breakdown &amp; Contributor Matrix</span></h3>', unsafe_allow_html=True)
                 scores = [x["score"] for x in feed]
                 med_score = round(statistics.median(scores))
-                link_pct = round((sum(1 for x in feed if x["has_link"]) / len(feed)) * 100)
+                link_pct = round((link_url_count / len(feed)) * 100)
                 lang_count = len({x["language"] for x in feed})
 
                 m1, m2, m3, m4 = st.columns(4)
@@ -2868,7 +3100,7 @@ else:
                             color=alt.Color("Category:N", scale=alt.Scale(range=palette), legend=alt.Legend(labelColor=T["chart_text"], titleColor=T["chart_text"])),
                             tooltip=["Category:N", "Messages:Q"],
                         )
-                        .properties(height=250)
+                        .properties(height=260)
                         .configure_view(strokeOpacity=0)
                         .configure(background="transparent")
                     )
@@ -2885,7 +3117,7 @@ else:
                             color=alt.Color("Language:N", scale=alt.Scale(range=palette), legend=None),
                             tooltip=["Language:N", "Messages:Q"],
                         )
-                        .properties(height=200)
+                        .properties(height=210)
                         .configure_view(strokeOpacity=0)
                         .configure(background="transparent")
                     )
@@ -2902,7 +3134,7 @@ else:
                             x=alt.X("Messages:Q", axis=alt.Axis(labelColor=T["chart_text"], gridColor=T["chart_grid"], tickMinStep=1)),
                             tooltip=["Sender:N", "Messages:Q"],
                         )
-                        .properties(height=250)
+                        .properties(height=260)
                         .configure_view(strokeOpacity=0)
                         .configure(background="transparent")
                     )
@@ -2928,13 +3160,34 @@ else:
                             y=alt.Y("Messages:Q", axis=alt.Axis(labelColor=T["chart_text"], gridColor=T["chart_grid"], tickMinStep=1)),
                             tooltip=["Band:N", "Messages:Q"],
                         )
-                        .properties(height=200)
+                        .properties(height=210)
                         .configure_view(strokeOpacity=0)
                         .configure(background="transparent")
                     )
                     st.altair_chart(hist_chart, width="stretch")
 
-        with tab_filters:
+                st.write("")
+                st.markdown('<h3 class="cs-sec-head"><span>Contributor Impact Leaderboard Matrix</span></h3>', unsafe_allow_html=True)
+                matrix_rows = []
+                for sender in sorted({x["sender"] for x in feed}):
+                    s_msgs = [x for x in feed if x["sender"] == sender]
+                    matrix_rows.append(
+                        {
+                            "Sender": sender,
+                            "Messages": len(s_msgs),
+                            "Avg Relevance (%)": round(sum(x["score"] for x in s_msgs) / len(s_msgs)),
+                            "High Urgency (≥75%)": sum(1 for x in s_msgs if x["score"] >= 75),
+                            "Links Shared": sum(1 for x in s_msgs if x["has_link"]),
+                            "Languages": ", ".join(sorted({x["language"] for x in s_msgs})),
+                        }
+                    )
+                matrix_df = pd.DataFrame(matrix_rows).sort_values(["Avg Relevance (%)", "Messages"], ascending=False)
+                st.dataframe(matrix_df, width="stretch", hide_index=True)
+
+        # ==========================================
+        # PAGE 5: SMART EXPLORER
+        # ==========================================
+        elif current_page == "Smart Explorer":
             with st.container(border=True):
                 st.markdown('<h3 class="cs-sec-head"><span>Multi-Facet Smart Explorer</span></h3>', unsafe_allow_html=True)
                 detected_langs = sorted({x["language"] for x in feed} | {"English", "Hinglish", "Tamil-English"})
@@ -2997,18 +3250,33 @@ else:
                 else:
                     st.info("No messages match these filter criteria.")
 
-        with tab_checklist:
+        # ==========================================
+        # PAGE 6: ACTION CENTER (CHECKLIST + KANBAN BOARD)
+        # ==========================================
+        elif current_page == "Action Center":
             with st.container(border=True):
-                st.markdown('<h3 class="cs-sec-head"><span>Action Center — Persistent Per-Session Checklist</span></h3>', unsafe_allow_html=True)
-                chk_scope = st.radio(
-                    "Show Items",
-                    ["All Actionable (≥ 50%)", "High Priority Only (≥ 75%)"],
-                    horizontal=True,
-                    key="chk_scope_radio",
-                )
+                st.markdown('<h3 class="cs-sec-head"><span>Action Center — Checklist &amp; Priority Kanban Board</span></h3>', unsafe_allow_html=True)
+                vc1, vc2 = st.columns([1.4, 1.4])
+                with vc1:
+                    view_mode = st.radio(
+                        "Layout Mode",
+                        ["Checklist View", "Kanban Board View"],
+                        horizontal=True,
+                        key="chk_view_radio",
+                    )
+                with vc2:
+                    chk_scope = st.radio(
+                        "Show Items",
+                        ["All Actionable (≥ 50%)", "High Priority Only (≥ 75%)"],
+                        horizontal=True,
+                        key="chk_scope_radio",
+                    )
                 threshold = 75 if "75" in chk_scope else 50
                 action_items = [x for x in feed if x["score"] >= threshold]
-                if action_items:
+
+                if not action_items:
+                    st.info(f"No action items at or above {threshold}% relevance.")
+                elif view_mode == "Checklist View":
                     done_count = 0
                     for idx, entry in enumerate(action_items):
                         msg_digest = hashlib.sha256(
@@ -3029,9 +3297,45 @@ else:
                     st.progress(done_count / len(action_items))
                     st.caption(f"Progress: **{done_count} / {len(action_items)}** complete (**{pct}%**) — scoped privately to your account & session.")
                 else:
-                    st.info(f"No action items at or above {threshold}% relevance.")
+                    high_col_items, med_col_items, done_col_items = [], [], []
+                    for entry in action_items:
+                        msg_digest = hashlib.sha256(
+                            f"{entry['sender'].lower()}|{entry['message']}".encode("utf-8")
+                        ).hexdigest()
+                        is_done = db.get_task_done(f"task_{msg_digest}", user_email=current_email, session_id=active_sid)
+                        if is_done:
+                            done_col_items.append(entry)
+                        elif entry["score"] >= 75:
+                            high_col_items.append(entry)
+                        else:
+                            med_col_items.append(entry)
+                    kb1, kb2, kb3 = st.columns(3, gap="medium")
+                    with kb1:
+                        st.markdown(f'<div class="cs-kanban-head cs-kanban-head-red">🔥 High Priority ({len(high_col_items)})</div>', unsafe_allow_html=True)
+                        for entry in high_col_items:
+                            st.markdown(
+                                f'<div class="cs-kanban-card"><strong>{html.escape(entry["sender"])} · {entry["score"]}%</strong><br>{html.escape(entry["message"])}</div>',
+                                unsafe_allow_html=True,
+                            )
+                    with kb2:
+                        st.markdown(f'<div class="cs-kanban-head cs-kanban-head-amber">⚡ Medium Priority ({len(med_col_items)})</div>', unsafe_allow_html=True)
+                        for entry in med_col_items:
+                            st.markdown(
+                                f'<div class="cs-kanban-card"><strong>{html.escape(entry["sender"])} · {entry["score"]}%</strong><br>{html.escape(entry["message"])}</div>',
+                                unsafe_allow_html=True,
+                            )
+                    with kb3:
+                        st.markdown(f'<div class="cs-kanban-head cs-kanban-head-green">✅ Completed ({len(done_col_items)})</div>', unsafe_allow_html=True)
+                        for entry in done_col_items:
+                            st.markdown(
+                                f'<div class="cs-kanban-card"><strong>{html.escape(entry["sender"])} · {entry["score"]}%</strong><br>{html.escape(entry["message"])}</div>',
+                                unsafe_allow_html=True,
+                            )
 
-        with tab_ai_export:
+        # ==========================================
+        # PAGE 7: AI COPILOT & EXPORT STUDIO
+        # ==========================================
+        elif current_page == "AI Copilot & Export":
             ai_col, exp_col = st.columns([1.6, 1], gap="medium")
 
             with ai_col:
