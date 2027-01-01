@@ -3341,11 +3341,18 @@ else:
 
                 f_min_score = st.slider("Minimum Relevance Score (%)", 0, 100, 0, 5, key="flt_score_sld")
 
+                def _lang_matches(msg_lang: str, picked: str) -> bool:
+                    if picked == "All Languages" or msg_lang == picked:
+                        return True
+                    if picked == "Hindi" and msg_lang == "Hinglish":
+                        return True
+                    return "-" not in picked and picked != "Hinglish" and msg_lang == f"{picked}-English"
+
                 filtered_results = [
                     x for x in feed
                     if x["score"] >= f_min_score
                     and (f_category == "All Categories" or x["category"] == f_category)
-                    and (f_language == "All Languages" or x["language"] == f_language)
+                    and _lang_matches(x["language"], f_language)
                     and (not f_keyword.strip() or f_keyword.strip().lower() in f"{x['sender']} {x['message']}".lower())
                 ]
 
