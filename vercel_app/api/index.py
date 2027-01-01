@@ -26,10 +26,40 @@ SAMPLE = """[01/12/2026, 09:00 AM] Ananya (Program Lead): Mandatory project mile
 [01/12/2026, 09:55 AM] Rohan: Weekend Startup Pitch Day & Mentor Networking event details: https://devpost.com"""
 
 DEF_PROF = {"name": "Judge / Guest", "role_focus": "Project Lead", "group_type": "Work & Project Teams", "interests": ["AI", "Deadlines", "Events"], "keywords": ["demo", "deadline", "clash", "link"]}
-PRIO = ("mandatory", "deadline", "closes", "due", "tomorrow", "kal", "urgent", "exam", "assessment", "submission", "lab", "viva", "hackathon", "buildathon", "clash", "workshop", "interview", "test", "meeting", "demo", "review", "townhall")
+PRIO = ("mandatory", "deadline", "closes", "due", "tomorrow", "kal", "urgent", "exam", "assessment", "submission", "lab", "viva", "hackathon", "buildathon", "clash", "workshop", "interview", "test", "meeting", "demo", "review", "townhall", "naalai", "repu", "naale", "naaley", "udya", "kaalke", "kaale", "bholi", "faleam", "gapa", "hayeng")
+NATIVE_PRIO = ("जरूरी", "अर्जेंट", "अंतिम", "कल", "आज", "முக்கியம்", "அவசரம்", "நாளை", "இன்று", "ముఖ్యం", "అర్జెంట్", "రేపు", "ఈరోజు", "ತುರ್ತು", "ಮುಖ್ಯ", "ನಾಳೆ", "ಇಂದು", "അടിയന്തിരം", "പ്രധാനം", "നാളെ", "ഇന്ന്", "জরুরি", "কাল", "আজ", "জৰুৰী", "तातडीचे", "तातडीची", "उद्या", "તાત્કાલિક", "કાલે", "આજે", "ਜ਼ਰੂਰੀ", "ਭਲਕੇ", "ਅੱਜ", "ଜରୁରୀ", "କାଲି", "ଆଜି", "ضروری", "کل", "آج", "پگہ")
 CHATTER = ("canteen", "coffee", "lol", "haha", "saptacha", "bro", "notes", "pdf", "memes", "boring", "inga", "tea", "tired", "kudikalam", "romba")
-HING = ("yaar", "kal", "subah", "shaam", "baje", "hai", "kya", "mein", "hoga", "mat", "karna", "bhi")
-TANG = ("la", "saptacha", "machan", "da", "pannalam", "irukku", "inga", "ah", "kudikalam", "romba")
+HING = ("yaar", "kal", "subah", "shaam", "baje", "hai", "kya", "mein", "hoga", "mat", "karna", "bhi", "nahi", "aaj", "bhai", "dopahar", "savere")
+TANG = ("la", "saptacha", "machan", "da", "pannalam", "irukku", "inga", "ah", "kudikalam", "romba", "naalai", "inniku", "eppo", "vanakkam", "seri", "sollunga")
+IND_LANG_KW: dict[str, tuple[str, ...]] = {
+    "Hinglish": HING,
+    "Tamil-English": TANG,
+    "Telugu-English": ("andi", "cheppandi", "repu", "eeroju", "undhi", "undi", "ledhu", "ledu", "ela", "unnaru", "kavali", "bagundi", "anna", "nenu", "meeru", "avunu", "kadha", "vastunna", "vellali"),
+    "Kannada-English": ("maga", "guru", "naale", "ivattu", "ide", "illa", "hegiddira", "maadi", "beku", "hogona", "banni", "enu", "namma", "aagide", "yavaga", "tumba", "sari"),
+    "Malayalam-English": ("chetta", "chechi", "naaley", "innu", "undu", "engane", "sukham", "alle", "machane", "adipoli", "polikkanam", "entha", "evide", "parayoo", "kollam", "nokku", "varunnu", "pokam"),
+    "Bengali-English": ("dada", "didi", "kemon", "acho", "ami", "tumi", "aache", "ache", "korbo", "hobe", "ajke", "kaalke", "bhalo", "ektu", "kothay", "shobai", "cholo", "ashbo", "jabo"),
+    "Marathi-English": ("aahe", "ahe", "udya", "tumhi", "mala", "kasa", "ahes", "bhava", "kara", "jhale", "zale", "yeil", "bhetu", "kiti", "sanga", "chala", "mast", "hoil"),
+    "Gujarati-English": ("kem", "cho", "chho", "maja", "aaje", "kaale", "thase", "karvu", "nathi", "aavjo", "jaishu", "tame", "che", "chhe", "saru", "bahu"),
+    "Punjabi-English": ("paji", "paaji", "tussi", "kiddan", "haal", "satsriakal", "balle", "changa", "ajj", "veere", "yaara", "theek", "kithe", "auna"),
+    "Odia-English": ("bhaina", "kemiti", "achha", "tume", "kali", "aji", "kariba", "heba", "bhala", "katha", "asiba", "jiba", "nain", "tike", "kuade"),
+    "Assamese-English": ("kene", "asa", "moi", "koribo", "hobo", "baideo", "xokolo", "namaskar", "kotha", "ahibo"),
+    "Urdu-English": ("assalam", "walaikum", "shukriya", "janaab", "janab", "aap", "raha", "rahi", "kaise", "bohat", "bahut", "zaroor", "milte"),
+    "Nepali-English": ("hajur", "tapai", "sanchai", "chaina", "bholi", "aaja", "hunuhuncha", "dhanyabad", "ramro", "garne", "kasto", "kata"),
+    "Konkani-English": ("koso", "mhaka", "tuka", "faleam", "aiz", "mog", "borem", "koru", "vota", "yeta"),
+    "Sindhi-English": ("saeen", "ada", "bhau", "aahiyo", "subhaane", "aaju", "chha"),
+    "Kashmiri-English": ("varai", "kyaah", "pagah", "tuhi", "chhu", "chhukh", "khosh"),
+    "Maithili-English": ("ahan", "achi", "achhi", "kaalhi", "kahan", "kena", "pranam", "bhel"),
+    "Dogri-English": ("tuada", "sadda", "kalla", "kivein", "changa", "bada"),
+    "Bodo-English": ("nong", "gabon", "dinwi", "mojang", "gwiya", "dongo", "kulum"),
+    "Manipuri-English": ("eigi", "nangi", "hayeng", "ngasi", "kadai", "khurumjari", "yamna", "phajei", "leiri"),
+    "Santali-English": ("johar", "gapa", "tehenj", "okare", "bugi", "banuk", "menak"),
+    "Sanskrit-English": ("namaskaram", "dhanyavadah", "kripaya", "bhavati", "asti", "shvah", "adya", "shubham", "swagatam"),
+}
+SUPPORTED_INDIAN_LANGUAGES = ["Assamese", "Bengali", "Bodo", "Dogri", "Gujarati", "Hindi", "Kannada", "Kashmiri", "Konkani", "Maithili", "Malayalam", "Manipuri", "Marathi", "Nepali", "Odia", "Punjabi", "Sanskrit", "Santali", "Sindhi", "Tamil", "Telugu", "Urdu"]
+TMRW_KW = ("tomorrow", "kal", "naalai", "repu", "naale", "naaley", "udya", "kaalke", "kaale", "bholi", "faleam", "gapa", "hayeng")
+TODAY_KW = ("today", "aaj", "inniku", "eeroju", "ivattu", "innu", "ajke", "aaje", "ajj", "aaja", "aiz", "aji")
+NATIVE_TMRW = ("कल", "நாளை", "రేపు", "ನಾಳೆ", "നാളെ", "কাল", "उद्या", "કાલે", "ਭਲਕੇ", "କାଲି", "کل", "پگہ", "भोलि", "फाल्यां", "काल्हि", "गाबोन")
+NATIVE_TODAY = ("आज", "இன்று", "ఈరోజు", "ಇಂದು", "ഇന്ന്", "আজ", "આજે", "ਅੱਜ", "ଆଜି", "آج")
 IGN = ("CHATSENSE DIGEST", "CHATSENSE DAILY", "===", "Total Scanned:", "Total Messages Scanned:", "Scanned:", "SCHEDULE CLASHES", "PRIORITY & DEADLINES:", "URGENT ITEMS", "EVENTS & LINKS:", "HACKATHONS & LINKS")
 NOISE = ("messages and calls are end-to-end encrypted", "created group", "added you", "changed the subject", "joined using this group")
 GREET_SET = {"hi", "hii", "hiii", "hello", "helo", "hey", "heyy", "hola", "namaste", "vanakkam", "gm", "ge", "ga", "yo", "sup"}
@@ -37,7 +67,7 @@ THANKS_SET = {"thanks", "thank", "thankyou", "thx", "tq", "ty", "awesome", "grea
 TIME_RE = re.compile(r"\b(\d{1,2})(?::(\d{2}))?\s*(am|pm|baje)\b", re.I)
 DATE_RE = re.compile(r"\b(\d{1,2})/(\d{1,2})/(\d{2,4})\b")
 ISO_RE = re.compile(r"\b(\d{4})-(\d{1,2})-(\d{1,2})\b")
-UP_RE = re.compile(r"\b(?:today|tomorrow|tonight|kal|aaj|weekend|monday|tuesday|wednesday|thursday|friday|saturday|sunday|presentation|workshop|townhall|deadline|meeting|demo|submission|exam|interview|sprint|review|due)\b", re.I)
+UP_RE = re.compile(r"\b(?:today|tomorrow|tonight|kal|aaj|naalai|repu|naale|naaley|udya|kaalke|kaale|bholi|faleam|gapa|hayeng|inniku|eeroju|ivattu|innu|ajke|aaje|ajj|aaja|aiz|aji|weekend|monday|tuesday|wednesday|thursday|friday|saturday|sunday|presentation|workshop|townhall|deadline|meeting|demo|submission|exam|interview|sprint|review|due)\b", re.I)
 LINE_PATS = (
     re.compile(r"^\[([^\]]+)\]\s*([^:]{1,80}):\s*(.*)$"),
     re.compile(r"^(\d{1,2}/\d{1,2}/\d{2,4},?\s+\d{1,2}:\d{2}(?:\s*[ap]m)?)\s*[-–]\s*([^:]{1,80}):\s*(.*)$", re.I),
@@ -65,18 +95,65 @@ def clean_prof(raw: Any) -> dict[str, Any]:
         "keywords": cl(s.get("keywords"), DEF_PROF["keywords"]),
     }
 
+def _deva_has(txt: str, words: tuple[str, ...]) -> bool:
+    return any(re.search(rf"(?<![\u0900-\u097F]){re.escape(w)}(?![\u0900-\u097F])", txt) for w in words)
+
+def _detect_deva(txt: str) -> str:
+    if "\u0933" in txt or _deva_has(txt, ("आहे", "नाही", "तुम्ही", "उद्या", "आजच", "झाले", "तातडीचे")):
+        return "Konkani" if _deva_has(txt, ("आसा", "म्हजो", "फाल्यां", "वचूं", "तुमी")) else "Marathi"
+    if _deva_has(txt, ("आसा", "म्हजो", "फाल्यां", "वचूं", "तुमी")):
+        return "Konkani"
+    if _deva_has(txt, ("छ", "छैन", "हुन्छ", "भोलि", "तपाईं", "गर्नुहोस्", "राम्रो")):
+        return "Nepali"
+    if _deva_has(txt, ("अछि", "नहि", "छथि", "अहाँ", "काल्हि")):
+        return "Maithili"
+    if _deva_has(txt, ("नेईं", "डोगरी", "साढ़ा", "तुस", "कल्ल")):
+        return "Dogri"
+    if _deva_has(txt, ("गैया", "गाबोन", "मोजां", "नों")):
+        return "Bodo"
+    if _deva_has(txt, ("अस्ति", "भवति", "श्वः", "अद्य", "कृपया", "अहम्", "धन्यवादः")):
+        return "Sanskrit"
+    return "Hindi"
+
 def detect_lang(txt: str) -> str:
     lat = bool(re.search(r"[A-Za-z]", txt))
+    pair = lambda nat, mix=None: (mix or f"{nat}-English") if lat else nat
     if re.search(r"[\u0B80-\u0BFF]", txt):
-        return "Tamil-English" if lat else "Tamil"
+        return pair("Tamil")
+    if re.search(r"[\u0C00-\u0C7F]", txt):
+        return pair("Telugu")
+    if re.search(r"[\u0C80-\u0CFF]", txt):
+        return pair("Kannada")
+    if re.search(r"[\u0D00-\u0D7F]", txt):
+        return pair("Malayalam")
+    if re.search(r"[\u0980-\u09FF]", txt):
+        return pair("Assamese" if re.search(r"[\u09F0\u09F1]", txt) else "Bengali")
+    if re.search(r"[\uABC0-\uABFF]", txt):
+        return pair("Manipuri")
+    if re.search(r"[\u0A80-\u0AFF]", txt):
+        return pair("Gujarati")
+    if re.search(r"[\u0A00-\u0A7F]", txt):
+        return pair("Punjabi")
+    if re.search(r"[\u0B00-\u0B7F]", txt):
+        return pair("Odia")
+    if re.search(r"[\u1C50-\u1C7F]", txt):
+        return pair("Santali")
+    if re.search(r"[\u0600-\u06FF\uFB50-\uFDFF\uFE70-\uFEFF]", txt):
+        if re.search(r"[\u06C6\u06C4\u0620\u0672\u0673\u06CE\u06CD]", txt) or any(w in txt for w in ("پگہ", "چھُ", "تُہِ", "وَرَے", "کؠاہ", "چھ")):
+            return pair("Kashmiri")
+        if re.search(r"[\u067B\u0680\u067D\u067F\u0684\u0683\u0687\u068A\u068C\u068D\u068F\u0699\u06A6\u06AA\u06B3\u06B1\u06BB]", txt):
+            return pair("Sindhi")
+        return pair("Urdu")
     if re.search(r"[\u0900-\u097F]", txt):
-        return "Hinglish" if lat else "Hindi"
+        lg = _detect_deva(txt)
+        return pair(lg, "Hinglish" if lg == "Hindi" else f"{lg}-English")
     low = txt.lower()
-    if any(has_term(low, w) for w in HING):
-        return "Hinglish"
-    if any(has_term(low, w) for w in TANG):
-        return "Tamil-English"
-    return "English"
+    best_lg, best_h = "English", 0
+    for lg, terms in IND_LANG_KW.items():
+        h = sum(1 for w in terms if has_term(low, w))
+        if h > best_h:
+            best_lg, best_h = lg, h
+    return best_lg
 
 def dec_bytes(b: bytes) -> str:
     for e in ("utf-8-sig", "utf-16", "utf-8", "cp1252", "latin-1"):
@@ -218,9 +295,9 @@ def res_date(msg: str) -> str:
         except ValueError:
             pass
     low = msg.lower()
-    if any(has_term(low, w) for w in ("tomorrow", "kal")):
+    if any(has_term(low, w) for w in TMRW_KW) or any(nw in msg for nw in NATIVE_TMRW):
         return "Tomorrow"
-    if any(has_term(low, w) for w in ("today", "aaj")):
+    if any(has_term(low, w) for w in TODAY_KW) or any(nw in msg for nw in NATIVE_TODAY):
         return "Today"
     return "Unspecified Date"
 
@@ -241,7 +318,8 @@ def parse_chat(raw: str, prof: dict[str, Any]) -> list[dict[str, Any]]:
             continue
         seen.add(key)
         low = bd.lower()
-        sc = 15 + min(sum(1 for w in PRIO if has_term(low, w)) * 15, 45)
+        prio_h = sum(1 for w in PRIO if has_term(low, w)) + sum(1 for nw in NATIVE_PRIO if nw in bd)
+        sc = 15 + min(prio_h * 15, 45)
         km = sum(1 for k in kws if has_term(low, k))
         im = sum(1 for i in ints if has_term(low, i))
         sc += min(km * 20, 30) + min(im * 15, 20) + (10 if rf and has_term(low, rf) else 0)
@@ -295,7 +373,7 @@ def build_ics(items: list[dict[str, Any]]) -> str:
     ls = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ChatSense//Schedule Export//EN", "CALSCALE:GREGORIAN"]
     for i, e in enumerate(items, 1):
         msg = str(e.get("message", ""))
-        dt = now if any(has_term(msg.lower(), w) for w in ("today", "aaj")) else now + timedelta(days=1)
+        dt = now if (any(has_term(msg.lower(), w) for w in TODAY_KW) or any(nw in msg for nw in NATIVE_TODAY)) else now + timedelta(days=1)
         dm = DATE_RE.search(msg)
         if dm:
             y = int(dm.group(3)) + (2000 if int(dm.group(3)) < 100 else 0)
@@ -467,7 +545,9 @@ def gemini_ai(raw_key: str, q: str, feed: list[dict[str, Any]], prof: dict[str, 
 def dispatch(method: str, path: str, body: dict[str, Any] | None):
     p = "/" + path.strip("/").lower()
     if method == "GET" and p in ("/", "/health", "/api/health"):
-        return 200, {"ok": True, "service": "chatsense-vercel-api", "version": "2.1.0", "gemini_configured": bool(os.getenv("GEMINI_API_KEY", "").strip())}
+        return 200, {"ok": True, "service": "chatsense-vercel-api", "version": "2.2.0", "languages_count": len(SUPPORTED_INDIAN_LANGUAGES) + 1, "gemini_configured": bool(os.getenv("GEMINI_API_KEY", "").strip())}
+    if method == "GET" and p in ("/languages", "/api/languages"):
+        return 200, {"ok": True, "english": True, "indian_scheduled_count": len(SUPPORTED_INDIAN_LANGUAGES), "languages": SUPPORTED_INDIAN_LANGUAGES}
     if method == "GET" and p in ("/sample", "/api/sample"):
         return 200, {"ok": True, "transcript": SAMPLE}
     if method == "POST" and p in ("/analyze", "/api/analyze"):

@@ -1477,13 +1477,84 @@ PRIORITY_TERMS = [
     "mandatory", "deadline", "closes", "due", "tomorrow", "kal", "urgent",
     "exam", "assessment", "submission", "lab", "viva", "hackathon", "buildathon",
     "clash", "workshop", "interview", "test", "meeting", "demo", "review", "townhall",
+    "naalai", "repu", "naale", "naaley", "udya", "kaalke", "kaale", "bholi", "faleam", "gapa", "hayeng",
 ]
 CHATTER_TERMS = [
     "canteen", "coffee", "lol", "haha", "saptacha", "bro", "notes", "pdf",
     "memes", "boring", "inga", "tea", "tired", "kudikalam", "romba",
 ]
-HINGLISH_TERMS = ["yaar", "kal", "subah", "shaam", "baje", "hai", "kya", "mein", "hoga", "mat", "karna", "bhi"]
-TANGLISH_TERMS = ["la", "saptacha", "machan", "da", "pannalam", "irukku", "inga", "ah", "kudikalam", "romba"]
+HINGLISH_TERMS = ["yaar", "kal", "subah", "shaam", "baje", "hai", "kya", "mein", "hoga", "mat", "karna", "bhi", "nahi", "aaj", "bhai", "dopahar", "savere"]
+TANGLISH_TERMS = ["la", "saptacha", "machan", "da", "pannalam", "irukku", "inga", "ah", "kudikalam", "romba", "naalai", "inniku", "eppo", "vanakkam", "seri", "sollunga"]
+
+NATIVE_PRIORITY_TERMS = (
+    "जरूरी", "अर्जेंट", "अंतिम", "कल", "आज",
+    "முக்கியம்", "அவசரம்", "நாளை", "இன்று",
+    "ముఖ్యం", "అర్జెంట్", "రేపు", "ఈరోజు",
+    "ತುರ್ತು", "ಮುಖ್ಯ", "ನಾಳೆ", "ಇಂದು",
+    "അടിയന്തിരം", "പ്രധാനം", "നാളെ", "ഇന്ന്",
+    "জরুরি", "কাল", "আজ", "জৰুৰী",
+    "तातडीचे", "तातडीची", "उद्या",
+    "તાત્કાલિક", "કાલે", "આજે",
+    "ਜ਼ਰੂਰੀ", "ਭਲਕੇ", "ਅੱਜ",
+    "ଜରୁରୀ", "କାଲି", "ଆଜି",
+    "ضروری", "کل", "آج", "پگہ",
+)
+
+INDIAN_LANG_KEYWORDS = {
+    "Hinglish": HINGLISH_TERMS,
+    "Tamil-English": TANGLISH_TERMS,
+    "Telugu-English": ["andi", "cheppandi", "repu", "eeroju", "undhi", "undi", "ledhu", "ledu", "ela", "unnaru", "kavali", "bagundi", "anna", "nenu", "meeru", "avunu", "kadha", "vastunna", "vellali"],
+    "Kannada-English": ["maga", "guru", "naale", "ivattu", "ide", "illa", "hegiddira", "maadi", "beku", "hogona", "banni", "enu", "namma", "aagide", "yavaga", "tumba", "sari"],
+    "Malayalam-English": ["chetta", "chechi", "naaley", "innu", "undu", "engane", "sukham", "alle", "machane", "adipoli", "polikkanam", "entha", "evide", "parayoo", "kollam", "nokku", "varunnu", "pokam"],
+    "Bengali-English": ["dada", "didi", "kemon", "acho", "ami", "tumi", "aache", "ache", "korbo", "hobe", "ajke", "kaalke", "bhalo", "ektu", "kothay", "shobai", "cholo", "ashbo", "jabo"],
+    "Marathi-English": ["aahe", "ahe", "udya", "tumhi", "mala", "kasa", "ahes", "bhava", "kara", "jhale", "zale", "yeil", "bhetu", "kiti", "sanga", "chala", "mast", "hoil"],
+    "Gujarati-English": ["kem", "cho", "chho", "maja", "aaje", "kaale", "thase", "karvu", "nathi", "aavjo", "jaishu", "tame", "che", "chhe", "saru", "bahu"],
+    "Punjabi-English": ["paji", "paaji", "tussi", "kiddan", "haal", "satsriakal", "balle", "changa", "ajj", "veere", "yaara", "theek", "kithe", "auna"],
+    "Odia-English": ["bhaina", "kemiti", "achha", "tume", "kali", "aji", "kariba", "heba", "bhala", "katha", "asiba", "jiba", "nain", "tike", "kuade"],
+    "Assamese-English": ["kene", "asa", "moi", "koribo", "hobo", "baideo", "xokolo", "namaskar", "kotha", "ahibo"],
+    "Urdu-English": ["assalam", "walaikum", "shukriya", "janaab", "janab", "aap", "raha", "rahi", "kaise", "bohat", "bahut", "zaroor", "milte"],
+    "Nepali-English": ["hajur", "tapai", "sanchai", "chaina", "bholi", "aaja", "hunuhuncha", "dhanyabad", "ramro", "garne", "kasto", "kata"],
+    "Konkani-English": ["koso", "mhaka", "tuka", "faleam", "aiz", "mog", "borem", "koru", "vota", "yeta"],
+    "Sindhi-English": ["saeen", "ada", "bhau", "aahiyo", "subhaane", "aaju", "chha"],
+    "Kashmiri-English": ["varai", "kyaah", "pagah", "tuhi", "chhu", "chhukh", "khosh"],
+    "Maithili-English": ["ahan", "achi", "achhi", "kaalhi", "kahan", "kena", "pranam", "bhel"],
+    "Dogri-English": ["tuada", "sadda", "kalla", "kivein", "changa", "bada"],
+    "Bodo-English": ["nong", "gabon", "dinwi", "mojang", "gwiya", "dongo", "kulum"],
+    "Manipuri-English": ["eigi", "nangi", "hayeng", "ngasi", "kadai", "khurumjari", "yamna", "phajei", "leiri"],
+    "Santali-English": ["johar", "gapa", "tehenj", "okare", "bugi", "banuk", "menak"],
+    "Sanskrit-English": ["namaskaram", "dhanyavadah", "kripaya", "bhavati", "asti", "shvah", "adya", "shubham", "swagatam"],
+}
+
+ALL_INDIAN_LANG_FILTER_OPTIONS = [
+    "English",
+    "Assamese", "Assamese-English",
+    "Bengali", "Bengali-English",
+    "Bodo", "Bodo-English",
+    "Dogri", "Dogri-English",
+    "Gujarati", "Gujarati-English",
+    "Hindi", "Hinglish",
+    "Kannada", "Kannada-English",
+    "Kashmiri", "Kashmiri-English",
+    "Konkani", "Konkani-English",
+    "Maithili", "Maithili-English",
+    "Malayalam", "Malayalam-English",
+    "Manipuri", "Manipuri-English",
+    "Marathi", "Marathi-English",
+    "Nepali", "Nepali-English",
+    "Odia", "Odia-English",
+    "Punjabi", "Punjabi-English",
+    "Sanskrit", "Sanskrit-English",
+    "Santali", "Santali-English",
+    "Sindhi", "Sindhi-English",
+    "Tamil", "Tamil-English",
+    "Telugu", "Telugu-English",
+    "Urdu", "Urdu-English",
+]
+
+TOMORROW_TERMS = ("tomorrow", "kal", "naalai", "repu", "naale", "naaley", "udya", "kaalke", "kaale", "bholi", "faleam", "gapa", "hayeng")
+TODAY_TERMS = ("today", "aaj", "inniku", "eeroju", "ivattu", "innu", "ajke", "aaje", "ajj", "aaja", "aiz", "aji")
+NATIVE_TOMORROW_MARKERS = ("कल", "நாளை", "రేపు", "ನಾಳೆ", "നാളെ", "কাল", "उद्या", "કાલે", "ਭਲਕੇ", "କାଲି", "کل", "پگہ", "भोलि", "फाल्यां", "काल्हि", "गाबोन")
+NATIVE_TODAY_MARKERS = ("आज", "இன்று", "ఈరోజు", "ಇಂದು", "ഇന്ന്", "আজ", "આજે", "ਅੱਜ", "ଆଜି", "آج")
 
 IGNORE_PREFIXES = (
     "CHATSENSE DIGEST",
@@ -1510,7 +1581,8 @@ TIME_REGEX = re.compile(r"\b(\d{1,2})(?::(\d{2}))?\s*(am|pm|baje)\b", re.IGNOREC
 DATE_REGEX = re.compile(r"\b(\d{1,2})/(\d{1,2})/(\d{2,4})\b")
 ISO_DATE_REGEX = re.compile(r"\b(\d{4})-(\d{1,2})-(\d{1,2})\b")
 UPCOMING_CUE_REGEX = re.compile(
-    r"\b(?:today|tomorrow|tonight|kal|aaj|weekend|monday|tuesday|wednesday|thursday|friday|saturday|sunday|"
+    r"\b(?:today|tomorrow|tonight|kal|aaj|naalai|repu|naale|naaley|udya|kaalke|kaale|bholi|faleam|gapa|hayeng|"
+    r"inniku|eeroju|ivattu|innu|ajke|aaje|ajj|aaja|aiz|aji|weekend|monday|tuesday|wednesday|thursday|friday|saturday|sunday|"
     r"presentation|workshop|townhall|deadline|meeting|demo|submission|exam|interview|sprint|review|due)\b",
     re.IGNORECASE,
 )
@@ -1533,23 +1605,76 @@ def _has_term(text_lower: str, term: str) -> bool:
     return bool(re.search(rf"(?<!\w){re.escape(cleaned)}(?!\w)", text_lower))
 
 
+def _has_deva_word(text: str, words: tuple[str, ...]) -> bool:
+    return any(re.search(rf"(?<![\u0900-\u097F]){re.escape(w)}(?![\u0900-\u097F])", text) for w in words)
+
+
+def _detect_devanagari_language(text: str) -> str:
+    if "\u0933" in text or _has_deva_word(text, ("आहे", "नाही", "तुम्ही", "उद्या", "आजच", "झाले", "तातडीचे")):
+        if _has_deva_word(text, ("आसा", "म्हजो", "फाल्यां", "वचूं", "तुमी")):
+            return "Konkani"
+        return "Marathi"
+    if _has_deva_word(text, ("आसा", "म्हजो", "फाल्यां", "वचूं", "तुमी")):
+        return "Konkani"
+    if _has_deva_word(text, ("छ", "छैन", "हुन्छ", "भोलि", "तपाईं", "गर्नुहोस्", "राम्रो")):
+        return "Nepali"
+    if _has_deva_word(text, ("अछि", "नहि", "छथि", "अहाँ", "काल्हि")):
+        return "Maithili"
+    if _has_deva_word(text, ("नेईं", "डोगरी", "साढ़ा", "तुस", "कल्ल")):
+        return "Dogri"
+    if _has_deva_word(text, ("गैया", "गाबोन", "मोजां", "नों")):
+        return "Bodo"
+    if _has_deva_word(text, ("अस्ति", "भवति", "श्वः", "अद्य", "कृपया", "अहम्", "धन्यवादः")):
+        return "Sanskrit"
+    return "Hindi"
+
+
 def detect_language(text: str) -> str:
-    """Detect English, Hinglish/Hindi, or Tamil-English/Tamil including Unicode scripts."""
-    has_tamil = bool(re.search(r"[\u0B80-\u0BFF]", text))
-    has_devanagari = bool(re.search(r"[\u0900-\u097F]", text))
+    """Detect English and all 22 scheduled Indian languages (native Unicode & Romanized)."""
     has_latin = bool(re.search(r"[A-Za-z]", text))
 
-    if has_tamil:
-        return "Tamil-English" if has_latin else "Tamil"
-    if has_devanagari:
-        return "Hinglish" if has_latin else "Hindi"
+    def _pair(native: str, mixed: str | None = None) -> str:
+        return (mixed or f"{native}-English") if has_latin else native
+
+    if re.search(r"[\u0B80-\u0BFF]", text):
+        return _pair("Tamil")
+    if re.search(r"[\u0C00-\u0C7F]", text):
+        return _pair("Telugu")
+    if re.search(r"[\u0C80-\u0CFF]", text):
+        return _pair("Kannada")
+    if re.search(r"[\u0D00-\u0D7F]", text):
+        return _pair("Malayalam")
+    if re.search(r"[\u0980-\u09FF]", text):
+        return _pair("Assamese" if re.search(r"[\u09F0\u09F1]", text) else "Bengali")
+    if re.search(r"[\uABC0-\uABFF]", text):
+        return _pair("Manipuri")
+    if re.search(r"[\u0A80-\u0AFF]", text):
+        return _pair("Gujarati")
+    if re.search(r"[\u0A00-\u0A7F]", text):
+        return _pair("Punjabi")
+    if re.search(r"[\u0B00-\u0B7F]", text):
+        return _pair("Odia")
+    if re.search(r"[\u1C50-\u1C7F]", text):
+        return _pair("Santali")
+    if re.search(r"[\u0600-\u06FF\uFB50-\uFDFF\uFE70-\uFEFF]", text):
+        if re.search(r"[\u06C6\u06C4\u0620\u0672\u0673\u06CE\u06CD]", text) or any(w in text for w in ("پگہ", "چھُ", "تُہِ", "وَرَے", "کؠاہ", "چھ")):
+            return _pair("Kashmiri")
+        if re.search(r"[\u067B\u0680\u067D\u067F\u0684\u0683\u0687\u068A\u068C\u068D\u068F\u0699\u06A6\u06AA\u06B3\u06B1\u06BB]", text):
+            return _pair("Sindhi")
+        return _pair("Urdu")
+    if re.search(r"[\u0900-\u097F]", text):
+        lang = _detect_devanagari_language(text)
+        return _pair(lang, "Hinglish" if lang == "Hindi" else f"{lang}-English")
 
     lower = text.lower()
-    if any(_has_term(lower, w) for w in HINGLISH_TERMS):
-        return "Hinglish"
-    if any(_has_term(lower, w) for w in TANGLISH_TERMS):
-        return "Tamil-English"
-    return "English"
+    best_lang = "English"
+    best_hits = 0
+    for lang_name, terms in INDIAN_LANG_KEYWORDS.items():
+        hits = sum(1 for w in terms if _has_term(lower, w))
+        if hits > best_hits:
+            best_hits = hits
+            best_lang = lang_name
+    return best_lang
 
 
 def _decode_bytes(raw_bytes: bytes) -> str:
@@ -1728,7 +1853,8 @@ def parse_and_score_chat(raw_text: str, profile: dict) -> list:
         lower_body = body.lower()
 
         score = 15
-        score += min(sum(1 for w in PRIORITY_TERMS if _has_term(lower_body, w)) * 15, 45)
+        prio_hits = sum(1 for w in PRIORITY_TERMS if _has_term(lower_body, w)) + sum(1 for nw in NATIVE_PRIORITY_TERMS if nw in body)
+        score += min(prio_hits * 15, 45)
 
         kw_matches = sum(1 for k in watch_keywords if _has_term(lower_body, k))
         int_matches = sum(1 for i in interests if _has_term(lower_body, i))
@@ -1833,9 +1959,9 @@ def _resolve_date_key(msg: str) -> str:
         except ValueError:
             pass
     low = msg.lower()
-    if any(_has_term(low, w) for w in ("tomorrow", "kal")):
+    if any(_has_term(low, w) for w in TOMORROW_TERMS) or any(nw in msg for nw in NATIVE_TOMORROW_MARKERS):
         return "Tomorrow"
-    if any(_has_term(low, w) for w in ("today", "aaj")):
+    if any(_has_term(low, w) for w in TODAY_TERMS) or any(nw in msg for nw in NATIVE_TODAY_MARKERS):
         return "Today"
     return "Unspecified Date"
 
@@ -1906,7 +2032,7 @@ def build_ics_calendar(schedule_items: list) -> str:
         event_dt = now + timedelta(days=1)
 
         low = msg.lower()
-        if any(_has_term(low, w) for w in ("today", "aaj")):
+        if any(_has_term(low, w) for w in TODAY_TERMS) or any(nw in msg for nw in NATIVE_TODAY_MARKERS):
             event_dt = now
 
         date_m = DATE_REGEX.search(msg)
@@ -2348,7 +2474,7 @@ if st.session_state.auth_email is None:
             f'catches overlapping schedule clashes, tracks action checklists, and answers questions with citations.</p>'
             f'<div class="cs-feature-grid">'
             f'<div class="cs-feature-tile"><div class="cs-feature-icon">{ICON_ALERT}</div><p class="cs-feature-title">Schedule Clash Radar</p><p class="cs-feature-desc">Normalizes AM/PM, dates &amp; Hinglish times to catch overlapping events.</p></div>'
-            f'<div class="cs-feature-tile"><div class="cs-feature-icon">{ICON_GLOBE}</div><p class="cs-feature-title">Multilingual NLP</p><p class="cs-feature-desc">English, Hinglish/Hindi &amp; Tamil-English/Tamil Unicode detection.</p></div>'
+            f'<div class="cs-feature-tile"><div class="cs-feature-icon">{ICON_GLOBE}</div><p class="cs-feature-title">Multilingual NLP</p><p class="cs-feature-desc">All 22 Indian languages (native Unicode &amp; Romanized) + English.</p></div>'
             f'<div class="cs-feature-tile"><div class="cs-feature-icon">{ICON_SPARK}</div><p class="cs-feature-title">Grounded AI Copilot</p><p class="cs-feature-desc">Instant local triage or Gemini 2.5 Flash reasoning with citations.</p></div>'
             f'<div class="cs-feature-tile"><div class="cs-feature-icon">{ICON_SHIELD}</div><p class="cs-feature-title">Local-First Security</p><p class="cs-feature-desc">PBKDF2 auth, lockout protection &amp; isolated SQLite workspace.</p></div>'
             f'</div>'
@@ -3190,7 +3316,7 @@ else:
         elif current_page == "Smart Explorer":
             with st.container(border=True):
                 st.markdown('<h3 class="cs-sec-head"><span>Multi-Facet Smart Explorer</span></h3>', unsafe_allow_html=True)
-                detected_langs = sorted({x["language"] for x in feed} | {"English", "Hinglish", "Tamil-English"})
+                detected_langs = sorted({x["language"] for x in feed} | set(ALL_INDIAN_LANG_FILTER_OPTIONS))
                 f_col1, f_col2, f_col3, f_col4 = st.columns([1.8, 1.4, 1.4, 1.8])
                 with f_col1:
                     f_category = st.selectbox(
